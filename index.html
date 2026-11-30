@@ -50,7 +50,7 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-s
 
 /* タブナビ：9タブを 3列×3段 で常時全表示（横スクロールにしない）。
    医師タブ（検査パネル／パッチ／食物アレルギー／バイオ・JAK／新薬・専門薬剤／ビタミン剤。3列×2段）、
-   受付タブ（PDCA帳／加算／選定療養。3列×1段）、看護師タブ（PDCA帳／エアマットレス。2列×1段）は小タブで切り替える（.staff-sub, TAB_GROUP） */
+   受付タブ（PDCA帳／加算／選定療養。3列×1段）、看護師タブ（PDCA帳／エアマットレス／フットケア。3列×1段）は小タブで切り替える（.staff-sub, TAB_GROUP） */
 .tab-nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--gd);padding:0 8px;}
 .tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:6px 2px 4px;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;letter-spacing:0;white-space:nowrap;font-family:inherit;line-height:1.2;}
 .tab-btn .tab-ic{font-size:15px;line-height:1;}
@@ -879,6 +879,27 @@ body.kbar-on{padding-bottom:76px;}
 #pg-airmat .am-note p + p{margin-top:5px;}
 #pg-airmat .am-tel{display:flex;flex-direction:column;gap:2px;min-height:44px;background:var(--card);border:1px solid var(--g2);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--tx2);font-size:12px;}
 #pg-airmat .am-tel b{font-size:18px;color:var(--g);}
+/* 看護師 › フットケアの手順と注意（静的ページ。見た目はエアマットレスに揃える） */
+#pg-footcare .fc-intro{font-size:12px;line-height:1.65;color:var(--tx2);background:var(--card);border:1px solid var(--g2);border-radius:13px;padding:10px 14px;margin-bottom:10px;}
+#pg-footcare .fc-intro b{color:var(--gd);}
+#pg-footcare .fc-danger{background:#fbeeea;border:2px solid #b6483a;border-radius:13px;padding:10px 14px;margin-bottom:10px;color:#7a2e24;font-size:13px;line-height:1.65;scroll-margin-top:80px;}
+#pg-footcare .fc-dh{font-size:15px;font-weight:700;color:#b6483a;margin-bottom:4px;}
+#pg-footcare .fc-ch{font-size:16px;font-weight:700;color:var(--gd);margin:20px 2px 10px;padding-bottom:6px;border-bottom:2px solid var(--g);scroll-margin-top:80px;}
+#pg-footcare ul.fc-list{list-style:none;margin:0 0 10px;padding:4px 13px;background:var(--card);border:.5px solid var(--bd);border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+#pg-footcare ul.fc-list > li{position:relative;padding:8px 0 8px 15px;font-size:13px;line-height:1.65;border-bottom:.5px solid var(--bd);}
+#pg-footcare ul.fc-list > li:last-child{border-bottom:none;}
+#pg-footcare ul.fc-list > li::before{content:'';position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--g);}
+#pg-footcare .fc-danger ul{margin:0;padding:0 0 0 1.3em;}
+#pg-footcare .fc-danger li{padding:3px 0;}
+#pg-footcare b{color:var(--gd);}
+#pg-footcare .fc-danger b{color:#7a2e24;}
+#pg-footcare small{display:block;font-size:11.5px;color:var(--tx2);line-height:1.55;margin-top:2px;}
+#pg-footcare .fc-danger small{color:#7a2e24;opacity:.9;}
+#pg-footcare .fc-to{display:inline-block;font-size:12px;font-weight:700;color:#b6483a;margin-top:2px;}
+#pg-footcare .fc-danger p{margin:0;}
+#pg-footcare .canon-xref{font-size:12px;}
+#pg-footcare .canon-xref button{min-height:44px;}
+#pg-footcare .fc-foot{font-size:11px;line-height:1.7;color:var(--tx3);margin-top:14px;padding:10px 4px 0;border-top:.5px solid var(--bd);}
 /* ===== バイオ・JAK ===== */
 #pg-biojak .bj-alert{font-size:12.5px;line-height:1.65;color:var(--wtx);background:var(--wbg);border:1px solid var(--wbd);border-radius:13px;padding:10px 14px;margin-bottom:10px;}
 #pg-biojak .bj-alert b{display:block;font-size:13.5px;}
@@ -980,9 +1001,10 @@ body.kbar-on{padding-bottom:76px;}
   <button type="button" data-sub="kasan" onclick="switchTab('kasan')">🧾 加算</button>
   <button type="button" data-sub="sentei" onclick="switchTab('sentei')">💊 選定療養</button>
 </div>
-<div class="staff-sub nurse" id="nurse-sub" hidden>
+<div class="staff-sub" id="nurse-sub" hidden>
   <button type="button" data-sub="pdca" onclick="switchTab('pdca')">📒 PDCA帳</button>
   <button type="button" data-sub="airmat" onclick="switchTab('airmat')">🛏 エアマットレス</button>
+  <button type="button" data-sub="footcare" onclick="switchTab('footcare')">🦶 フットケア</button>
 </div>
 
 <!-- 入力ページ -->
@@ -4793,6 +4815,82 @@ render();
   <a class="am-tel" href="tel:0828429975"><span>モルテン 健康用品事業本部 お客様窓口</span><b>📞 082-842-9975</b></a>
 </div>
 
+<!-- 看護師 › フットケアの手順と注意（静的ページ。#nurse/footcare）。
+     院内のフットケアのマニュアルから、実務で使う部分だけを載せる（制度・問題・解答と解説は載せない。題名にも書かない）。
+     【重要】の枠2つ（施術を中止して医師を呼ぶ所見／診療の補助として行う）は外さないこと。横断検索はページの文字から索引を作る -->
+<div class="page" id="pg-footcare">
+  <div class="fc-intro">看護師が<b>爪切り・肥厚爪の処置</b>を行うときの手順と注意です。施術の前に確認すること、施術を中止して医師を呼ぶ所見を先に読んでください。最終判断は医師が行います。</div>
+
+  <div class="fc-ch" id="fc-pre">施術前に必ず確認すること</div>
+  <ul class="fc-list">
+    <li><b>糖尿病</b>、<b>抗凝固薬・抗血小板薬</b>の内服、<b>透析</b><small>出血や傷の治りに関わる</small></li>
+    <li><b>足背動脈の触知</b>、<b>冷感</b>、<b>間歇性跛行</b><br><span class="fc-to">→ ASOを疑う所見があれば施術前に医師へ報告</span></li>
+    <li><b>神経障害</b>があると痛みで気づけない。小さな傷が潰瘍や感染につながるため、<b>皮膚を傷つけない施術</b>を徹底する</li>
+  </ul>
+
+  <div class="fc-danger" id="fc-stop">
+    <div class="fc-dh">【重要】施術を中止して医師を呼ぶ所見</div>
+    <ul>
+      <li><b>幅が広がる色素線</b>、<b>爪周囲への色素の広がり</b>（ハッチンソン徴候）<br>→ メラノーマを疑う</li>
+      <li><b>発赤・腫脹・排膿</b><br>→ 爪囲炎。その趾は施術せず報告</li>
+      <li><b>出血が止まらない</b><br>→ 清潔なガーゼで圧迫し、止まらなければ医師に報告</li>
+    </ul>
+  </div>
+
+  <div class="fc-ch" id="fc-nail">爪の基礎</div>
+  <ul class="fc-list">
+    <li><b>爪母</b>は後爪郭の下にあり、爪甲をつくる。傷つけると<b>爪の変形が残る</b></li>
+    <li>足の爪は手より遅く、生え替わりに<b>1年以上</b>かかる。効果判定は長い目で見る</li>
+    <li><b>爪甲肥厚</b>の主な原因は、爪白癬、靴の圧迫や外傷、加齢や血流低下</li>
+    <li><b>爪甲鉤彎症</b>は高齢者の母趾に多く、厚く硬く弯曲する</li>
+    <li><b>爪白癬</b>は見た目だけでは他の爪疾患と区別できない。<b>KOH直接鏡検</b>で菌を確認する</li>
+  </ul>
+
+  <div class="fc-ch" id="fc-cut">切り方</div>
+  <ul class="fc-list">
+    <li><b>スクエアオフ</b>：先端をまっすぐ、角はわずかに丸め、趾先と同じ長さにする。<b>陥入爪の予防</b>になる</li>
+    <li><b>短すぎると</b>趾先の皮膚が盛り上がり、伸びてきた爪が食い込みやすくなる</li>
+  </ul>
+
+  <div class="fc-ch" id="fc-grind">グラインダーと粉じん</div>
+  <ul class="fc-list">
+    <li>同じ部位に当て続けると<b>摩擦熱でやけどや痛み</b>が出る。短時間ずつ動かし、患者さんに熱さを確認する</li>
+    <li>爪の粉じんには<b>真菌</b>が含まれることがある。施術者は<b>マスクと保護めがね</b>（通常のめがねでも可）を着用する</li>
+    <li>グラインダーは<b>低速</b>で、強く当てずに削ると粉じんが舞いにくい</li>
+    <li>施術後は<b>台と床を清拭</b>し、<b>換気</b>する</li>
+  </ul>
+
+  <div class="fc-ch" id="fc-env">器具と環境</div>
+  <ul class="fc-list">
+    <li>血液や爪片が付く金属器具は、洗浄で汚れを落としてから<b>高圧蒸気滅菌</b>する。<b>拭くだけでは不十分</b></li>
+    <li>白癬と診断されていない患者さんにも菌がいることがある。<b>シートやタオルは患者さんごとに交換</b>する</li>
+  </ul>
+
+  <div class="fc-ch" id="fc-teach">患者さんへの指導</div>
+  <ul class="fc-list">
+    <li><b>ゆるい靴</b>は中で足が前に滑り、つま先が圧迫される。<b>甲を固定でき、つま先に余裕のある靴</b>を勧める</li>
+    <li><b>毎日足を観察</b>する。見えにくい所は鏡や家族の協力を勧める</li>
+  </ul>
+
+  <div class="fc-ch" id="fc-chart">カルテに記載すること</div>
+  <ul class="fc-list">
+    <li>施術部位</li>
+    <li>処置内容</li>
+    <li>出血や損傷の有無</li>
+    <li>指導内容</li>
+  </ul>
+
+  <div class="fc-danger" id="fc-role">
+    <div class="fc-dh">【重要】医師の指示による診療の補助として行う</div>
+    <p>肥厚爪の処置は、<b>医師の指示による診療の補助</b>として行う。上の<b>「施術を中止して医師を呼ぶ所見」</b>に当てはまる場合は施術を中止して医師に報告する。</p>
+  </div>
+
+  <div class="fc-ch" id="fc-links">関連</div>
+  <div class="canon-xref"><span><b>当院製品 › ネイルアクト</b>（巻き爪矯正具）。<b>肥厚爪は装着の要注意ケース</b>（爪が厚すぎると無理に装着しない）。フットケアの対象者が自動的にネイルアクトの対象にはならない。</span><button type="button" onclick="switchTab('products');showProduct('nailact')">開く ›</button></div>
+  <div class="canon-xref"><span><b>医師 › 検査パネル › 爪甲剥離症</b>。爪白癬の確認（<b>KOH直接鏡検</b>）が共通。</span><button type="button" onclick="switchTab('kensa');kensaGo('onycholysis')">開く ›</button></div>
+  <div class="fc-foot">院内のフットケアのマニュアルから、実務で使う部分を抜粋したスタッフ用の参照です。最終判断は医師が行います。</div>
+</div>
+
 <script>
 /* ══════════════════════════════════════════════
    薬剤の「正本」レジストリ
@@ -5734,6 +5832,9 @@ sections:[
   '爪が緑色調なら緑膿菌を疑う',
   '薬剤歴 — テトラサイクリン系、キノロン系、タキサン系、サイアザイド、ソラレン（光線過敏性爪甲剥離症）',
   '水仕事、ジェルネイル、爪いじりの有無'
+ ]},
+ {h:'関連', kind:'links', items:[
+  {tab:'footcare', n:'フットケアの手順と注意（看護師タブ）', d:'肥厚爪の処置。爪白癬は見た目で区別できず、KOH直接鏡検で確認する点が共通'}
  ]}
 ]},
 
@@ -7446,7 +7547,7 @@ function kensaGo(id, sec){
 //   ★ 各タブのデータ（薬剤・用量・製品・説明文）を直したら、そのタブの updated を必ず今日の日付にする。
 //   updated から STALE_MONTHS か月を超えたタブには「更新なし」の注意が自動で出る。
 // ==============================================
-var APP_VERSION = '3.13';
+var APP_VERSION = '3.14';
 var STALE_MONTHS = 12;
 var DATA_META = {
   guidance: {updated:'2026-11-24', check:'各疾患の最新ガイドライン',
@@ -7467,7 +7568,8 @@ var DATA_META = {
   kasan:    {updated:'2026-11-16', check:'令和8年度診療報酬点数表・院内の比較表（2026-11-16 作成）・医事／レセコンの扱い'},
   sentei:   {updated:'2026-11-25', check:'厚生労働省リーフレット「先発医薬品を希望した場合の自己負担の仕組み～長期収載品の選定療養について～」（令和8年6月から）'},
   pdca:     {updated:'2026-11-19', check:'PDCA帳（記録は各端末の localStorage：pdca-cho-v1。受付タブと同じ台帳）'},
-  airmat:   {updated:'2026-10-28', check:'モルテン エアマットレスの取扱説明（設定・設置・困ったとき）'}
+  airmat:   {updated:'2026-10-28', check:'モルテン エアマットレスの取扱説明（設定・設置・困ったとき）'},
+  footcare: {updated:'2026-11-30', check:'院内のフットケアのマニュアル（実務で使う部分）'}
 };
 function metaAgeText(ymd){
   var d=new Date(ymd+'T00:00:00'); if(isNaN(d)) return {txt:'', stale:false};
@@ -8637,6 +8739,7 @@ var PRODUCTS = [
     ],
     links: [
       {n:'関連：医師 › パッチ（硫酸ニッケル）', d:'ステンレス（ニッケル）アレルギーの既往がある患者で、装着の判断が要るとき', go:'patch-nickel'},
+      {n:'関連：看護師 › フットケアの手順と注意', d:'肥厚爪の処置（フットケア外来の主対象）。肥厚爪はネイルアクトの装着の要注意ケース', go:'footcare'},
     ],
   },
   /* セタフィル：price（{yen, vol, unit, tax}）は 外用薬 › 保湿剤の負担比較（MOIST_COST）が読み込む正本。価格はここだけに書く。
@@ -8674,7 +8777,7 @@ var PRODUCTS = [
 //   #<tab>/<sub>           例: #products/hydroquinone, #topical/mix, #joge/duac, #age/dupixent（#age/calc は体重換算）
 //   #doctor/<小タブ>/<sub> 医師タブの小タブ。例: #doctor/kensa/bio, #doctor/patch, #doctor/biojak/dupixent, #doctor/vitamin/table, #doctor/allergy/view39
 //                          （#doctor/staff/<薬剤id> は新薬・専門薬剤の詳細）
-//   #nurse/<小タブ>        看護師タブの小タブ。#nurse/pdca, #nurse/airmat
+//   #nurse/<小タブ>        看護師タブの小タブ。#nurse/pdca, #nurse/airmat, #nurse/footcare
 //                          旧形式（#kensa/… #staff/… #biojak/… #vitamin/… #allergy/… #patch #pdca #airmat）は routeNorm() が新形式に置き換える
 //   #reception/<小タブ>    受付タブの小タブ。#reception/pdca（PDCA帳。#nurse/pdca と同じ台帳）、#reception/kasan（加算）、#reception/kasan/<項目id>、#reception/sentei（選定療養）
 //                          PDCA帳（受付）の画面の名前は 'reception' のまま（ハッシュ上の小タブ名だけ SUB_NAME で 'pdca' にする）。旧形式 #reception は #reception/pdca に置き換える
@@ -8779,11 +8882,11 @@ function routeInit(){
 
 var TAB_PAGES = {guidance:'pg-input', products:'pg-products', staff:'pg-staff', topical:'pg-topical',
   vitamin:'pg-vitamin', patch:'pg-patch', allergy:'pg-allergy', findings:'pg-findings', kensa:'pg-kensa', joge:'pg-joge', age:'pg-age', biojak:'pg-biojak',
-  reception:'pg-reception', kasan:'pg-kasan', sentei:'pg-sentei', pdca:'pg-pdca', airmat:'pg-airmat'};
+  reception:'pg-reception', kasan:'pg-kasan', sentei:'pg-sentei', pdca:'pg-pdca', airmat:'pg-airmat', footcare:'pg-footcare'};
 // タブバーに出さず、親タブ（医師＝doctor、受付＝reception、看護師＝nurse）の小タブとして開く画面（switchTab('biojak') 等はそのまま使える）
 // 'staff' は医師タブの小タブ「新薬・専門薬剤」の画面。'reception' は受付タブの小タブ「PDCA帳」の画面
 var TAB_GROUP = {kensa:'doctor', patch:'doctor', allergy:'doctor', biojak:'doctor', staff:'doctor', vitamin:'doctor',
-  reception:'reception', kasan:'reception', sentei:'reception', pdca:'nurse', airmat:'nurse'};
+  reception:'reception', kasan:'reception', sentei:'reception', pdca:'nurse', airmat:'nurse', footcare:'nurse'};
 // ハッシュ上の小タブ名が画面の名前と違うもの（#reception/pdca → 画面 'reception'。看護師の 'pdca' と同じ台帳）
 var SUB_NAME = {reception:'pdca'};
 // iframe で埋め込んだ画面（高さは fitEmbedFrame で画面下端に合わせる）
@@ -8909,8 +9012,10 @@ function goBackProd() { routeBack('products'); }
 
 /* 当院製品の links の行き先。patch-nickel：医師 › パッチのアレルゲン一覧を「ニッケル」で絞り込む（iframe が未読込なら読込後に）
    sweat：生活指導 › 汗で痒くなる方へ 食べもの早見表の章
-   moistcost：外用薬 › 保湿剤の負担比較 */
+   moistcost：外用薬 › 保湿剤の負担比較
+   footcare：看護師 › フットケアの手順と注意 */
 function prodLinkGo(go) {
+  if (go === 'footcare') { switchTab('footcare'); return; }
   if (go === 'sweat') { guideChGo('sweat'); return; }
   if (go === 'moistcost') { switchTab('topical'); __topical.jump('moistcost'); return; }
   if (go !== 'patch-nickel') return;
@@ -11272,10 +11377,10 @@ if(!input||!box) return;
 
 var INDEX=null;          // [{sec, icon, title, sub, raw, hay, go}]
 var MAX_PER_SEC=15;
-var SEC_ORDER=['topical','joge','staff','age','biojak','kensa','products','vitamin','guidance','findings','allergy','patch','kasan','sentei','reception','pdca','airmat'];
+var SEC_ORDER=['topical','joge','staff','age','biojak','kensa','products','vitamin','guidance','findings','allergy','patch','kasan','sentei','reception','pdca','airmat','footcare'];
 var SEC_LABEL={topical:'外用薬', joge:'処方上限', staff:'医師 › 新薬・専門薬剤', age:'年齢・用量', biojak:'医師 › バイオ・JAK', kensa:'医師 › 検査パネル', products:'当院製品', vitamin:'医師 › ビタミン剤（内服）',
   guidance:'生活指導', findings:'所見別ナビ', allergy:'医師 › 食物アレルギー', patch:'医師 › パッチテスト',
-  kasan:'受付 › 加算', sentei:'受付 › 選定療養', reception:'受付 › PDCA帳', pdca:'看護師 › PDCA帳', airmat:'看護師 › エアマットレス'};
+  kasan:'受付 › 加算', sentei:'受付 › 選定療養', reception:'受付 › PDCA帳', pdca:'看護師 › PDCA帳', airmat:'看護師 › エアマットレス', footcare:'看護師 › フットケア'};
 
 /* ひらがな→カタカナ・全角→半角・小文字化して比較する。
    1文字→1文字の変換に限定し、元文字列と長さを揃える（ハイライト位置計算のため） */
@@ -11494,6 +11599,25 @@ function build(){
     if(el && el.classList.contains('am-ch')){ for(var n=el.nextElementSibling; n && !n.classList.contains('am-ch'); n=n.nextElementSibling) body+=' '+n.textContent; }
     else if(el) body=el.textContent;
     add('airmat','🛏',s[1],s[2],['エアマット',body],function(){ switchTab('airmat'); scrollToEl(s[0]); });
+  });
+  /* 看護師 › フットケアの手順と注意（静的ページ。概要1件＋見出しごと。本文はページの文字から読む） */
+  var fcHay='フットケア 爪切り 肥厚爪 爪甲肥厚 爪甲鉤彎症 爪甲鉤弯症 スクエアオフ グラインダー 爪囲炎 巻き爪 陥入爪 爪白癬';
+  add('footcare','🦶','フットケアの手順と注意','施術前の確認・医師を呼ぶ所見・切り方・グラインダー・器具',
+    [fcHay],function(){ switchTab('footcare'); });
+  [['fc-pre','施術前に必ず確認すること','糖尿病・抗凝固薬・透析、ASOを疑う所見、神経障害'],
+   ['fc-stop','【重要】施術を中止して医師を呼ぶ所見','ハッチンソン徴候・爪囲炎・止まらない出血'],
+   ['fc-nail','爪の基礎','爪母・生え替わり・爪甲肥厚・爪甲鉤彎症・爪白癬'],
+   ['fc-cut','切り方','スクエアオフ。短すぎると食い込みやすい'],
+   ['fc-grind','グラインダーと粉じん','摩擦熱・マスクと保護めがね・低速・清拭と換気'],
+   ['fc-env','器具と環境','高圧蒸気滅菌・シートやタオルは患者さんごとに交換'],
+   ['fc-teach','患者さんへの指導','靴の選び方・毎日の足の観察'],
+   ['fc-chart','カルテに記載すること','施術部位・処置内容・出血や損傷・指導内容'],
+   ['fc-role','【重要】医師の指示による診療の補助','肥厚爪の処置は診療の補助として行う']
+  ].forEach(function(s){
+    var el=document.getElementById(s[0]), body='';
+    if(el && el.classList.contains('fc-ch')){ for(var n=el.nextElementSibling; n && !n.classList.contains('fc-ch') && !n.classList.contains('fc-danger'); n=n.nextElementSibling) body+=' '+n.textContent; }
+    else if(el) body=el.textContent;
+    add('footcare','🦶',s[1],s[2],['フットケア',body],function(){ switchTab('footcare'); scrollToEl(s[0]); });
   });
   /* パッチテスト（iframe 内の辞書） */
   var pf=document.querySelector('#pg-patch iframe');
