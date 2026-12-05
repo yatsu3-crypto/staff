@@ -4917,6 +4917,7 @@ var CANON_RULES=[
   {k:['TAレチノファースト'],                sec:'products', id:'ta_retino_first'},
   {k:['TAレチノアドバンス'],                sec:'products', id:'ta_retino_advance'},
   {k:['アスタキサンチン'],                  sec:'products', id:'astaxanthin'},
+  {k:['アスタリール'],                      sec:'products', id:'astaril_act'},
   {k:['ステムラッシュ'],                    sec:'products', id:'stemlash'},
   {k:['黄金の薬湯'],                        sec:'products', id:'ougon_yaku'},
   {k:['銀の薬湯'],                          sec:'products', id:'gin_yaku'},
@@ -7624,12 +7625,12 @@ function kensaGo(id, sec){
 //   ★ 各タブのデータ（薬剤・用量・製品・説明文）を直したら、そのタブの updated を必ず今日の日付にする。
 //   updated から STALE_MONTHS か月を超えたタブには「更新なし」の注意が自動で出る。
 // ==============================================
-var APP_VERSION = '3.15';
+var APP_VERSION = '3.16';
 var STALE_MONTHS = 12;
 var DATA_META = {
   guidance: {updated:'2026-11-24', check:'各疾患の最新ガイドライン',
              parts:[{n:'疾患別の生活指導', updated:'2026-11-23'},{n:'抗炎症の食事ガイド', updated:'2026-10-05'},{n:'インターバル速歩', updated:'2026-10-05'},{n:'食べもの早見表（汗で痒くなる方へ）', updated:'2026-11-23'},{n:'1週間の食事とかゆみの記録', updated:'2026-11-24'}]},
-  products: {updated:'2026-11-25', check:'各製品の添付資料・メーカー情報'},
+  products: {updated:'2026-12-05', check:'各製品の添付資料・メーカー情報'},
   staff:    {updated:'2026-11-21', check:'添付文書・最適使用推進ガイドライン'},
   topical:  {updated:'2026-11-25', check:'添付文書・アトピー性皮膚炎診療ガイドライン・薬価基準と選定療養の制度（保湿剤の負担比較。薬価は毎年4月改定）',
              parts:[{n:'外用薬一覧・当院製剤・部位別', updated:'2026-11-04'},{n:'塗り方・塗布量計算・プロアクティブ', updated:'2026-11-04'},{n:'アゼライン酸ナビ', updated:'2026-09-07'},{n:'患者パンフ', updated:'2026-11-16'},{n:'保湿剤の負担比較', updated:'2026-11-25'}]},
@@ -8203,6 +8204,13 @@ function goBack(){ routeBack('guidance'); }
 // ==============================================
 // 製品データベース
 // ==============================================
+/* アスタリールACT（内服）とアスタキサンチン配合ジェル（外用）の違い。両方のカードに同じ表を出す（ここだけ直せばよい）。
+   栄養補助食品は効果を標榜すると薬機法の問題になるため、効果の比較は書かない */
+var ASTA_DIFF = {h:'💊 内服（アスタリールACT）と外用（ジェル）の違い', items:[
+  'アスタリールACT：飲むもの（内服）。栄養補助食品。ソフトカプセルを1日2粒目安、60粒で約30日分',
+  'アスタキサンチン配合ジェル：塗るもの（外用）。化粧品。1日2回、顔全体にワンプッシュ、15g',
+  'どちらもアスタキサンチンを含むが、別の製品。名前が似ているので、患者さんが「飲むもの」と「塗るもの」のどちらを指しているかを確認する',
+]};
 var PRODUCTS = [
   {
     id: 'stemlash',
@@ -8689,6 +8697,57 @@ var PRODUCTS = [
       '【製剤上の課題】水溶性が低く光安定性にも乏しい。開封後1〜2か月という短さはこの不安定さの裏返しで、色が褪せる＝劣化の目安になる（ビタミンCローションの褐変と同じ考え方）',
       '【製剤上の課題】リポソーム製剤やSNEDDS（D-リモネン配合で浸透3.3〜3.8倍）、UVA応答性ゲル化システムなど、安定性と浸透性を高める剤形の工夫が研究されている段階',
       '【今後】アトピー性皮膚炎への応用はIL-31・IL-33・CCL17/22やNF-κB/STAT3の抑制がマウスで示された段階で、ヒトでは未確立。患者説明に使わない',
+      '飲むアスタキサンチン（アスタリールACT・栄養補助食品）も扱っている。本品は塗るもの。違いは上の表と下のリンク',
+    ],
+    sections: [ASTA_DIFF],
+    links: [
+      {n:'関連：当院製品 › アスタリールACT（内服）', d:'飲むアスタキサンチン（栄養補助食品・ソフトカプセル）。1日2粒目安・60粒で約30日分', go:'prod:astaril_act'},
+    ],
+  },
+  /* アスタリールACT：栄養補助食品（食品）。効果を標榜すると薬機法の問題になるため、メーカー資料の臨床データ
+     （キメ・シミ・シワの改善）や宣伝文句（エイジングケアなど）は公開URLに出さない。recommend は空にして欄を出さない（セタフィルと同じ） */
+  {
+    id: 'astaril_act',
+    icon: '💊',
+    name: 'アスタリールACT',
+    sub: '栄養補助食品（医療機関取扱製品）・ソフトカプセル\n60粒（1日2粒目安・約30日分）　7,340円（税込）／自費',
+    price: {yen:7340, vol:60, unit:'粒（1日2粒目安・約30日分）', tax:'税込'},
+    tags: ['内服','栄養補助食品','自費','アスタキサンチン'],
+    kw: 'アスタリール アスタリールACT ACT アスタキサンチン サプリメント サプリ 栄養補助食品 内服 飲む ソフトカプセル トコトリエノール L-アスコルビン酸2-グルコシド ヘマトコッカス藻',
+    features: [
+      '区分：栄養補助食品（医療機関取扱製品）・自費。医薬品ではない',
+      '内容量：60粒（1日2粒目安・約30日分）',
+      '主要成分（2粒中）：アスタキサンチン 16mg（フリー体換算値）、トコトリエノール 40mg、L-アスコルビン酸2-グルコシド 30mg',
+      '原材料：オリーブ油（スペイン製造）、ヘマトコッカス藻色素、加工デンプン、グリセリン、トコトリエノール、ゲル化剤（増粘多糖類）、グリセリンエステル、L-アスコルビン酸2-グルコシド、ミツロウ',
+      '形状：ソフトカプセル（長径12.8mm×短径7.0mm）',
+    ],
+    usage: [
+      '1日2粒を目安に、かまずに水などで飲む',
+    ],
+    recommend: [],
+    sections: [
+      {h:'【重要】注意', warn:true, items:[
+        '妊娠中・授乳中の方、小児の利用は控える',
+        '食物アレルギーのある方は、原材料を確認してから利用する',
+        'アスタキサンチンにより便が赤くなることがある',
+        'お子様の手の届かないところに保管する',
+      ]},
+      {h:'🗄 保存', items:[
+        '高温多湿や直射日光を避け、常温で保管する。フタをしっかり閉めて涼しいところへ',
+        '高温・高湿下ではカプセル同士が付着しやすく、低温・低湿下では割れやすい',
+        '賞味期限は製造より3年（容器底に印字）。開封後は期限にかかわらず早めに飲みきる',
+      ]},
+      ASTA_DIFF,
+    ],
+    points: [
+      '栄養補助食品（食品）であり医薬品ではない。肌・しみ・しわなどへの効果を標榜して説明・掲示しない（薬機法）',
+      'メーカー資料の臨床データや宣伝文句は、患者説明・掲示に使わない',
+      '「便が赤くなることがある」は、渡すときに先に伝えておく（【重要】注意の枠）',
+      '塗るアスタキサンチン配合ジェル（化粧品）とは別の製品。違いは上の表と下のリンク',
+      '最終判断は医師が行います',
+    ],
+    links: [
+      {n:'関連：当院製品 › アスタキサンチン配合ジェル（外用）', d:'塗るアスタキサンチン（化粧品）。15g・1日2回ワンプッシュ', go:'prod:astaxanthin'},
     ],
   },
   {
@@ -9077,7 +9136,9 @@ function showProduct(id) {
     html += '<button type="button" class="prod-link" onclick="prodLinkGo(\'' + l.go + '\')"><span class="pl-t"><span class="pl-n">' + esc(l.n) + '</span><span class="pl-d">' + esc(l.d) + '</span></span><span class="pl-a">›</span></button>';
   });
 
-  if(window.canonLinks) html += canonSelfNote() + canonLinks(html, 'products:'+p.id);
+  /* links で相互リンクしている製品（prod:<id>）は正本チップに2回出さない */
+  var linked = (p.links || []).filter(function(l) { return l.go.indexOf('prod:') === 0; }).map(function(l) { return l.go.slice(5); });
+  if(window.canonLinks) html += canonSelfNote() + canonLinks(html, 'products:'+p.id, linked);
   document.getElementById('prod-detail-body').innerHTML = html;
   document.getElementById('pg-products').classList.remove('active');
   document.getElementById('pg-prod-detail').classList.add('active');
@@ -9090,8 +9151,10 @@ function goBackProd() { routeBack('products'); }
 /* 当院製品の links の行き先。patch-nickel：医師 › パッチのアレルゲン一覧を「ニッケル」で絞り込む（iframe が未読込なら読込後に）
    sweat：生活指導 › 汗で痒くなる方へ 食べもの早見表の章
    moistcost：外用薬 › 保湿剤の負担比較
-   footcare：看護師 › フットケアの手順と注意 */
+   footcare：看護師 › フットケアの手順と注意
+   prod:<id>：当院製品の別のカード（アスタキサンチン配合ジェル ⇔ アスタリールACT） */
 function prodLinkGo(go) {
+  if (go.indexOf('prod:') === 0) { showProduct(go.slice(5)); return; }
   if (go === 'footcare') { switchTab('footcare'); return; }
   if (go === 'sweat') { guideChGo('sweat'); return; }
   if (go === 'moistcost') { switchTab('topical'); __topical.jump('moistcost'); return; }
