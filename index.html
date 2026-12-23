@@ -48,9 +48,9 @@ body{font-family:-apple-system,'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-s
 .tdel:active{opacity:1;}
 .tinp{border:none;outline:none;background:transparent;font-size:13px;color:var(--tx);min-width:70px;flex:1;font-family:inherit;}
 
-/* タブナビ：9タブを 3列×3段 で常時全表示（横スクロールにしない）。
-   医師タブ（検査パネル／パッチ／食物アレルギー／バイオ・JAK／新薬・専門薬剤／ビタミン剤。3列×2段）、
-   受付タブ（PDCA帳／加算／選定療養。3列×1段）、看護師タブ（PDCA帳／エアマットレス／フットケア。3列×1段）は小タブで切り替える（.staff-sub, TAB_GROUP） */
+/* タブナビ：8タブを 3列×3段 で常時全表示（横スクロールにしない）。
+   医師タブ（検査パネル／パッチ／食物アレルギー／バイオ・JAK／新薬・専門薬剤／ビタミン剤／円皮鍼。3列×3段）、
+   くすりタブ（外用薬／処方上限／年齢・用量。3列×1段）、受付タブ（PDCA帳／加算／選定療養。3列×1段）、看護師タブ（PDCA帳／エアマットレス／フットケア。3列×1段）は小タブで切り替える（.staff-sub, TAB_GROUP） */
 .tab-nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--gd);padding:0 8px;}
 .tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:6px 2px 4px;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;letter-spacing:0;white-space:nowrap;font-family:inherit;line-height:1.2;}
 .tab-btn .tab-ic{font-size:15px;line-height:1;}
@@ -325,7 +325,7 @@ body.gs-on .gs-results{display:block;}
 #azelaic .aza-talk{background:var(--gl);border:1px dashed var(--g2);border-radius:9px;padding:11px 12px;font-size:13px;line-height:1.75;white-space:pre-wrap;}
 #azelaic .aza-btn{font-family:inherit;font-size:12.5px;padding:8px 15px;border-radius:8px;border:1px solid var(--bd);background:#fff;color:var(--tx2);cursor:pointer;}
 #azelaic .aza-btn.pri{background:var(--g);border-color:var(--g);color:#fff;}
-/* 外用薬 › 保湿剤の負担比較（#moistcost） */
+/* くすり › 外用薬 › 保湿剤の負担比較（#moistcost） */
 #moistcost .mc-asof{font-size:12px;color:var(--ink-soft);margin:0 2px 10px;}
 #moistcost .mc-row{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);}
 #moistcost .mc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
@@ -570,6 +570,8 @@ body.kbar-on{padding-bottom:76px;}
 .pdca-note{max-width:514px;margin:12px auto 0;background:var(--wbg);border:.5px solid var(--wbd);border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.65;color:var(--wtx);font-weight:600;}
 @media (max-width:540px){.pdca-note{margin:12px 13px 0;}}
 #pg-pdca .pdca-note{margin-top:10px;}
+#pg-reception .canon-xref,#pg-pdca .canon-xref{max-width:514px;margin:10px auto 0;}
+@media (max-width:540px){#pg-reception .canon-xref,#pg-pdca .canon-xref{margin:10px 13px 0;}}
 </style>
 <style id="allergy-css">
 /* ===== 食物アレルギータブ ===== */
@@ -962,6 +964,32 @@ body.kbar-on{padding-bottom:76px;}
 #pg-biojak .bj-cmp td small{font-size:10.5px;color:var(--tx3);}
 #pg-biojak .bj-cmp td a{color:var(--tx);font-weight:700;text-decoration:none;border-bottom:1px dotted var(--tx3);}
 #pg-biojak .bj-foot{font-size:11px;line-height:1.7;color:var(--tx3);margin-top:14px;padding:10px 4px 0;border-top:.5px solid var(--bd);}
+/* ===== 院内ミーティング ===== */
+#pg-meeting .mt-intro{font-size:12.5px;line-height:1.8;color:var(--tx2);background:#fff;border:.5px solid var(--bd);border-radius:11px;padding:11px 14px;margin:0 0 14px;}
+#pg-meeting details{background:#fff;border:.5px solid var(--bd);border-radius:12px;margin:0 0 12px;overflow:hidden;scroll-margin-top:80px;}
+#pg-meeting summary{min-height:44px;padding:12px 14px;cursor:pointer;color:var(--tc);}
+#pg-meeting summary .d{font-size:12px;color:var(--tx2);}
+#pg-meeting summary .t{display:block;font-size:16px;font-weight:700;margin-top:2px;}
+#pg-meeting .mt-b{padding:0 14px 14px;font-size:14px;line-height:1.85;color:var(--tx);}
+#pg-meeting section{border-top:.5px solid var(--bd);padding-top:12px;margin-top:12px;}
+#pg-meeting h3{font-size:14px;font-weight:700;color:var(--tc);margin:0 0 6px;}
+#pg-meeting section.mt-warn{border:1.5px solid #b6483a;background:#fbeeea;border-radius:10px;padding:12px 12px 6px;}
+#pg-meeting section.mt-warn h3{color:#7a2e24;}
+#pg-meeting table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7;}
+#pg-meeting th,#pg-meeting td{border:.5px solid var(--bd);padding:8px 9px;text-align:left;vertical-align:top;}
+#pg-meeting thead th{background:var(--gl);color:var(--tc);}
+#pg-meeting tbody th{width:40%;font-weight:600;}
+#pg-meeting table{margin:0 0 10px;}
+#pg-meeting .mt-case{border:.5px solid var(--bd);border-radius:10px;overflow:hidden;margin:0 0 10px;}
+#pg-meeting .mt-ct{background:var(--gl);color:var(--tc);font-weight:700;padding:8px 11px;}
+#pg-meeting .mt-ct small{font-size:11px;font-weight:600;margin-right:8px;}
+#pg-meeting .mt-case dl{margin:0;padding:8px 11px 10px;font-size:13.5px;line-height:1.75;}
+#pg-meeting .mt-case dt{font-size:11px;font-weight:600;color:var(--tx2);}
+#pg-meeting .mt-case dd{margin:0 0 6px;}
+#pg-meeting .mt-case dd.say{font-weight:700;margin:0;}
+#pg-meeting .mt-b p{margin:0 0 8px;}
+#pg-meeting .mt-b ul,#pg-meeting .mt-b ol{margin:0 0 8px;padding-left:1.4em;}
+#pg-meeting .mt-b li{margin:0 0 4px;}
 </style>
 </head>
 <body>
@@ -974,12 +1002,11 @@ body.kbar-on{padding-bottom:76px;}
   <button class="tab-btn active" data-tab="guidance" onclick="switchTab('guidance')"><span class="tab-ic">⚕</span>生活指導</button>
   <button class="tab-btn" data-tab="products" onclick="switchTab('products')"><span class="tab-ic">🌿</span>当院製品</button>
   <button class="tab-btn" data-tab="doctor" onclick="switchTab('kensa')"><span class="tab-ic">👨‍⚕️</span>医師</button>
-  <button class="tab-btn" data-tab="topical" onclick="switchTab('topical')"><span class="tab-ic">💊</span>外用薬</button>
+  <button class="tab-btn" data-tab="kusuri" onclick="switchTab('topical')"><span class="tab-ic">💊</span>くすり</button>
   <button class="tab-btn" data-tab="reception" onclick="switchTab('reception')"><span class="tab-ic">🛎</span>受付</button>
   <button class="tab-btn" data-tab="findings" onclick="switchTab('findings')"><span class="tab-ic">🔍</span>所見別ナビ</button>
   <button class="tab-btn" data-tab="nurse" onclick="switchTab('pdca')"><span class="tab-ic">🧑‍⚕️</span>看護師</button>
-  <button class="tab-btn" data-tab="joge" onclick="switchTab('joge')"><span class="tab-ic">📏</span>処方上限</button>
-  <button class="tab-btn" data-tab="age" onclick="switchTab('age')"><span class="tab-ic">👶</span>年齢・用量</button>
+  <button class="tab-btn" data-tab="meeting" onclick="switchTab('meeting')"><span class="tab-ic">🗓</span>ミーティング</button>
 </div>
 <div class="gs-bar" id="gs-bar">
   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -987,7 +1014,7 @@ body.kbar-on{padding-bottom:76px;}
   <button class="gs-clear" id="gs-clear" type="button" aria-label="検索をクリア">✕</button>
 </div>
 <div class="gs-results" id="gs-results"></div>
-<!-- 医師タブ・受付タブ・看護師タブの小タブ。表示は staffSubPaint() -->
+<!-- 医師タブ・くすりタブ・受付タブ・看護師タブの小タブ。表示は staffSubPaint() -->
 <div class="staff-sub" id="staff-sub" hidden>
   <button type="button" data-sub="kensa" onclick="switchTab('kensa')">🧪 検査パネル</button>
   <button type="button" data-sub="patch" onclick="switchTab('patch')">🩹 パッチ</button>
@@ -996,6 +1023,11 @@ body.kbar-on{padding-bottom:76px;}
   <button type="button" data-sub="staff" onclick="switchTab('staff')">💉 新薬・専門薬剤</button>
   <button type="button" data-sub="vitamin" onclick="switchTab('vitamin')">🟡 ビタミン剤</button>
   <button type="button" data-sub="enpishin" onclick="switchTab('enpishin')">📍 円皮鍼</button>
+</div>
+<div class="staff-sub" id="kusuri-sub" hidden>
+  <button type="button" data-sub="topical" onclick="switchTab('topical')">💊 外用薬</button>
+  <button type="button" data-sub="joge" onclick="switchTab('joge')">📏 処方上限</button>
+  <button type="button" data-sub="age" onclick="switchTab('age')">👶 年齢・用量</button>
 </div>
 <div class="staff-sub" id="reception-sub" hidden>
   <button type="button" data-sub="reception" onclick="switchTab('reception')">📒 PDCA帳</button>
@@ -2370,11 +2402,7 @@ footer{text-align:center;font-size:10pt;color:#5c5246;padding:2mm 0 5mm;margin-t
 
 <!-- 外用薬ガイドページ -->
 <div class="page" id="pg-topical">
-<div id="topguide"><div class="modebar"><label for="nurseToggle">看護師モード（患者説明ポイントを表示）</label><span class="switch"><input type="checkbox" id="nurseToggle"><span class="slider"></span></span></div><div class="searchwrap" id="searchwrap" style="display:none">
-  <input class="search" id="search" type="search" placeholder="薬剤名で検索（例：プロトピック、コレクチム）" autocomplete="off">
-</div>
-
-<nav class="tabs" id="tabs">
+<div id="topguide"><nav class="tabs" id="tabs">
   <button class="tab active" data-tab="drugs">外用薬一覧</button>
   <button class="tab" data-tab="rank">ランキング</button>
   <button class="tab" data-tab="basics">塗り方の基本</button>
@@ -2386,6 +2414,9 @@ footer{text-align:center;font-size:10pt;color:#5c5246;padding:2mm 0 5mm;margin-t
   <button class="tab" data-tab="azelaic">アゼライン酸</button>
   <button class="tab" data-tab="moistcost">保湿剤の負担比較</button>
 </nav>
+<div class="modebar"><label for="nurseToggle">看護師モード（患者説明ポイントを表示）</label><span class="switch"><input type="checkbox" id="nurseToggle"><span class="slider"></span></span></div><div class="searchwrap" id="searchwrap" style="display:none">
+  <input class="search" id="search" type="search" placeholder="薬剤名で検索（例：プロトピック、コレクチム）" autocomplete="off">
+</div>
 
 <main>
   <!-- ===== DRUGS ===== -->
@@ -3366,7 +3397,7 @@ footer .r{margin-left:auto;letter-spacing:.06em}
     </div>
   </section>
 
-  <!-- ===== 保湿剤の負担比較（#topical/moistcost）。データは MOIST_COST（受付 › 加算の KASAN の下）。
+  <!-- ===== 保湿剤の負担比較（#kusuri/topical/moistcost）。データは MOIST_COST（受付 › 加算の KASAN の下）。
        セタフィルの価格は当院製品 › セタフィル（PRODUCTS の price）から読み込む（ここに書かない）。入力欄は置かない（確定した表） ===== -->
   <section class="panel" id="moistcost">
     <div class="sectitle">保湿剤の負担比較</div>
@@ -3425,7 +3456,7 @@ footer .r{margin-left:auto;letter-spacing:.06em}
     <div class="card-body">
       <div class="fn-intro">見えている所見を選んでください。保険で拾えるものを先に出し、自費は最後に出ます。複数選択できます。</div>
       <div style="height:10px;"></div>
-      <div class="canon-xref" style="margin-bottom:0"><span>アゼライン酸単剤の使いどころ（ざ瘡・酒皶・マラセチア・肝斑の場面別判定）は <b>外用薬 › アゼライン酸</b> にあります。</span><button type="button" onclick="switchTab('topical');__topical.jump('azelaic')">開く ›</button></div>
+      <div class="canon-xref" style="margin-bottom:0"><span>アゼライン酸単剤の使いどころ（ざ瘡・酒皶・マラセチア・肝斑の場面別判定）は <b>くすり › 外用薬 › アゼライン酸</b> にあります。</span><button type="button" onclick="switchTab('topical');__topical.jump('azelaic')">開く ›</button></div>
       <div style="height:12px;"></div>
       <div id="fn-chipbox"></div>
     </div>
@@ -4359,6 +4390,7 @@ window.PTD_DATA={PRODUCTS:PRODUCTS,A:A,GROUPS:GROUPS};
      ★ 保存キーとデータ構造は変更しない（変える場合は古いデータを新しい形に変換する処理を同時に入れる） -->
 <div class="page" id="pg-reception">
   <div class="pdca-note">この記録はこの端末にのみ保存されます。他の端末と共有する場合やバックアップには、画面下の『書き出し』からテキストを保存してください。</div>
+  <div class="canon-xref"><span>月例の院内ミーティングで決めたことは <b>ミーティング</b> タブにあります。このPDCA帳（受付チームで毎月第2週・15分）とは<b>別の集まり</b>です。</span><button type="button" style="min-height:44px" onclick="switchTab('meeting')">開く ›</button></div>
   <iframe title="PDCA帳" id="receptionPdcaFrame"></iframe>
 </div>
 
@@ -4382,7 +4414,7 @@ window.PTD_DATA={PRODUCTS:PRODUCTS,A:A,GROUPS:GROUPS};
 
 <!-- 受付 › 選定療養（長期収載品の選定療養。#reception/sentei）。閲覧専用の静的ページ。
      出典は厚生労働省リーフレット「先発医薬品を希望した場合の自己負担の仕組み～長期収載品の選定療養について～」（令和8年6月から）。
-     【重要】の2つの枠（徴収しない場合／受付が間違えやすいところ）は外さない。受付 › 加算・外用薬 › 保湿剤の負担比較と相互リンク -->
+     【重要】の2つの枠（徴収しない場合／受付が間違えやすいところ）は外さない。受付 › 加算・くすり › 外用薬 › 保湿剤の負担比較と相互リンク -->
 <div class="page" id="pg-sentei">
   <div class="st-box">
     <div class="st-h">制度の要点（長期収載品の選定療養）</div>
@@ -4406,8 +4438,8 @@ window.PTD_DATA={PRODUCTS:PRODUCTS,A:A,GROUPS:GROUPS};
       <li><b>生活保護</b>を受給している患者には、好みであっても後発品を処方・調剤することになるため、<b>特別の料金を徴収するケースは生じない</b></li>
     </ul>
   </div>
-  <div class="canon-xref st-rx"><span><b>【重要】処方の書き方（規格）で、選定療養の対象かどうかが変わる薬があります</b>（例：ヘパリン類似物質スプレー 92g／100g）。患者さんに金額を聞かれたときは、処方の規格を確認してください。くわしくは <b>外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="moistGo('rx')">開く ›</button></div>
-  <div class="canon-xref"><span>保湿剤（ヒルドイド・後発品・セタフィル）の負担の比較は <b>外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="switchTab('topical');__topical.jump('moistcost')">開く ›</button></div>
+  <div class="canon-xref st-rx"><span><b>【重要】処方の書き方（規格）で、選定療養の対象かどうかが変わる薬があります</b>（例：ヘパリン類似物質スプレー 92g／100g）。患者さんに金額を聞かれたときは、処方の規格を確認してください。くわしくは <b>くすり › 外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="moistGo('rx')">開く ›</button></div>
+  <div class="canon-xref"><span>保湿剤（ヒルドイド・後発品・セタフィル）の負担の比較は <b>くすり › 外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="switchTab('topical');__topical.jump('moistcost')">開く ›</button></div>
   <div class="canon-xref"><span>処置・検査と外来管理加算の点数は <b>受付 › 加算</b> にあります。</span><button type="button" onclick="switchTab('kasan')">開く ›</button></div>
   <div class="st-foot">出典：厚生労働省リーフレット「先発医薬品を希望した場合の自己負担の仕組み～長期収載品の選定療養について～」（令和8年6月から）。<br>会計の説明・確認用のページです。実際の扱いは最新の通知と医事担当の確認を優先してください。最終判断は医師が行います。</div>
 </div>
@@ -4416,7 +4448,7 @@ window.PTD_DATA={PRODUCTS:PRODUCTS,A:A,GROUPS:GROUPS};
 /* ==============================================
    受付 › 加算（外来管理加算と処置・検査の実質点数）
    ★ 出典は院内の比較表「外来管理加算と処置・検査の実質点数比較（令和8年度）」（Excel。院長の端末の ~/Documents。公開リポジトリには入れない）。
-   ★ 皮膚科軟膏処置の点数の正本はここ。外用薬 › 患者パンフの「軟膏処置の区分」は data-kasan="<id>" の欄に、ここから読み込んで表示する。
+   ★ 皮膚科軟膏処置の点数の正本はここ。くすり › 外用薬 › 患者パンフの「軟膏処置の区分」は data-kasan="<id>" の欄に、ここから読み込んで表示する。
    ★ Excel の「判定」列の言葉は公開URLに載るため、画面にもソースにも書かない。増減の数値だけを出す。
      記載を直したら DATA_META.kasan.updated を今日の日付にする。閲覧専用（localStorage に保存しない）
    BASE：外来管理加算の点数。YEN：1点あたりの円。COPAY：概算に使う負担割合（3割）。
@@ -4534,7 +4566,7 @@ var KASAN = (function(){
       + '<div class="ks-box"><div class="ks-h">出典</div>'+ul(M.src)+'<div class="ks-asof">作成日：'+e(KASAN.PTS_AS_OF[''].made)+'</div></div>';
     document.getElementById('ks-foot').innerHTML='院内の比較表を元にした会計の説明・確認用の表です（点数の時点：'+e(asof)+'）。'
       +'実際の算定は最新の点数表と医事担当の確認を優先してください。最終判断は医師が行います。';
-    /* 外用薬 › 患者パンフ「軟膏処置の区分」など、点数を読み込んで出す欄 */
+    /* くすり › 外用薬 › 患者パンフ「軟膏処置の区分」など、点数を読み込んで出す欄 */
     document.querySelectorAll('[data-kasan]').forEach(function(el){
       var it=KASAN.byId(el.getAttribute('data-kasan'));
       el.textContent = it ? num(it.pt)+'点' : '未登録';
@@ -4555,7 +4587,7 @@ var KASAN = (function(){
 })();
 
 /* ==============================================
-   外用薬 › 保湿剤の負担比較（#topical/moistcost）。閲覧専用（入力欄なし・localStorage に保存しない）
+   くすり › 外用薬 › 保湿剤の負担比較（#kusuri/topical/moistcost）。閲覧専用（入力欄なし・localStorage に保存しない）
    ★ 患者さんに費用を聞かれたときに見る表。「おすすめ」「お得」のような言い方は使わない。
    ★ 薬剤料のみの概算。院長が確定した値をそのまま持つ（3割・1割の 円/g と、BASIS g あたりの円）。
      セタフィルだけは当院製品 › セタフィル（PRODUCTS の price：{yen, vol, unit, tax}）から読み込んで計算する（二重管理しない）。
@@ -4639,7 +4671,7 @@ var MOIST_COST = (function(){
       +R.items.map(function(it){ return '<li><b>'+e(it.t)+'</b>'+(it.d?'<span>→ '+e(it.d)+'</span>':'')+'</li>'; }).join('')
       +'</ul><div class="mc-rxs">'+e(R.src)+'</div></div>';
   }
-  /* 外用薬 › 保湿剤の負担比較を開き、mc-<sub> の位置まで下げる（受付 › 選定療養の「処方の書き方」から 'rx'） */
+  /* くすり › 外用薬 › 保湿剤の負担比較を開き、mc-<sub> の位置まで下げる（受付 › 選定療養の「処方の書き方」から 'rx'） */
   window.moistGo=function(sub){
     switchTab('topical'); __topical.jump('moistcost');
     var el=sub && document.getElementById('mc-'+sub); if(!el) return;
@@ -4663,6 +4695,7 @@ var MOIST_COST = (function(){
 </script>
 <div class="page" id="pg-pdca">
   <div class="pdca-note">この記録はこの端末にのみ保存されます。他の端末と共有する場合やバックアップには、画面下の『書き出し』からテキストを保存してください。</div>
+  <div class="canon-xref"><span>月例の院内ミーティングで決めたことは <b>ミーティング</b> タブにあります。このPDCA帳（看護師チームで毎月第2週・15分）とは<b>別の集まり</b>です。</span><button type="button" style="min-height:44px" onclick="switchTab('meeting')">開く ›</button></div>
   <iframe title="PDCA帳" id="staffPdcaFrame"></iframe>
   <!-- PDCA帳の本体（元は単体アプリ pdca.html）。読み込み時に上の2つの iframe の srcdoc へ流し込む。
        普通の HTML として編集してよい。ただし本体内の </script> は <\/script> と書く。 -->
@@ -5220,7 +5253,7 @@ render();
    同じ薬が複数タブに出てくるため、用法・注意の正本を 1 か所に決め、
    他タブの記載からは正本へジャンプするチップを自動で付ける。
    ・当院製品（自費）   → 当院製品タブ
-   ・保険外用薬         → 外用薬 › 外用薬一覧
+   ・保険外用薬         → くすり › 外用薬 › 外用薬一覧
    ・新薬・専門薬剤     → 医師タブ
    ・内服ビタミン等     → 医師 › ビタミン剤
    ・上記にない薬（抗ヒスタミン薬・抗菌薬・ざ瘡/多汗症外用薬など） → 年齢・用量タブ
@@ -5305,7 +5338,7 @@ var CANON_RULES=[
   {k:['アレジオン眼瞼クリーム'],            sec:'age', id:'alesion_cream'},
   {k:['アレジオンLX'],                      sec:'age', id:'alesion_lx'}
 ];
-var CANON_SEC_LABEL={products:'当院製品', topical:'外用薬一覧', mix:'当院製剤', staff:'医師 › 新薬・専門薬剤', vitamin:'医師 › ビタミン剤', age:'年齢・用量'};
+var CANON_SEC_LABEL={products:'当院製品', topical:'くすり › 外用薬 › 外用薬一覧', mix:'くすり › 外用薬 › 当院製剤', staff:'医師 › 新薬・専門薬剤', vitamin:'医師 › ビタミン剤', age:'くすり › 年齢・用量'};
 
 (function(){
   /* 表示名：正本側のデータから引く（データ更新に追従） */
@@ -5747,7 +5780,7 @@ sections:[
  ]},
  {h:'内服JAK阻害薬の比較', note:'円形脱毛症', kind:'jaktable',
   lead:'適応の条件は3剤共通：頭部の概ね50%以上、過去6か月自然再生なし',
-  foot:'参考：アトピー性皮膚炎の効果判定はオルミエント8週・リンヴォック12週。同じ薬でも適応により大きく違う。併用の注意は3剤で文言が違う（リンヴォックが最も範囲が広い）。薬名を押すと年齢・用量のカード（用法・注意の正本）が開く。',
+  foot:'参考：アトピー性皮膚炎の効果判定はオルミエント8週・リンヴォック12週。同じ薬でも適応により大きく違う。併用の注意は3剤で文言が違う（リンヴォックが最も範囲が広い）。薬名を押すと「くすり › 年齢・用量」のカード（用法・注意の正本）が開く。',
   items:[
   {age:'olumiant', n:'オルミエント', g:'バリシチニブ',   use:'4mgを1日1回。状態に応じて2mgに減量。4mgで効果が認められたら2mgへの減量を検討', who:'成人及び12歳以上かつ体重30kg以上の小児', resp:'36週までに治療反応がなければ投与中止を考慮'},
   {age:'litfulo',  n:'リットフーロ', g:'リトレシチニブ', use:'50mgを1日1回', who:'成人及び12歳以上の小児（体重の条件なし）', resp:'48週までに治療反応がなければ投与中止を考慮'},
@@ -6813,8 +6846,8 @@ var JOGE = (function(){
     h += '<div class="jg-kv"><div><span class="jg-lbl">規格（1本）</span><span class="v">'+e(d.size)+'</span></div>'
        + '<div><span class="jg-lbl">1本の使用期間の目安</span><span class="v">'+e(d.per)+'</span></div></div>';
     h += '<div class="jg-note"><span class="jg-lbl">注意点</span>'+e(d.note)+'</div>';
-    /* xref:'moistcost' … 外用薬 › 保湿剤の負担比較へのリンク（ヒルドイド系） */
-    if(d.xref === 'moistcost') h += '<div class="canon-xref" style="margin:8px 0 0"><span>患者さんの負担（選定療養・後発品・セタフィルとの比較）は <b>外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="switchTab(\'topical\');__topical.jump(\'moistcost\')">開く ›</button></div>';
+    /* xref:'moistcost' … くすり › 外用薬 › 保湿剤の負担比較へのリンク（ヒルドイド系） */
+    if(d.xref === 'moistcost') h += '<div class="canon-xref" style="margin:8px 0 0"><span>患者さんの負担（選定療養・後発品・セタフィルとの比較）は <b>くすり › 外用薬 › 保湿剤の負担比較</b> にあります。</span><button type="button" onclick="switchTab(\'topical\');__topical.jump(\'moistcost\')">開く ›</button></div>';
     return h + '</div>';
   }
   function render(){
@@ -6859,11 +6892,11 @@ var JOGE = (function(){
       b.onclick = function(){ jogeGo(b.dataset.g); };
     });
   }
-  /* #joge/<薬剤id または 分類id> へ移動。sub なしはタブ先頭 */
+  /* #kusuri/joge/<薬剤id または 分類id> へ移動。sub なしはタブ先頭 */
   window.jogeGo = function(sub){
     var el = sub && document.getElementById('jg-'+sub);
     if(!el) return;
-    if(window.routeSet) routeSet('joge/'+sub);
+    if(window.routeSet) routeSet('kusuri/joge/'+sub);
     setTimeout(function(){
       var hdr=document.querySelector('.hdr'); var off=(hdr?hdr.offsetHeight:0)+10;
       window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off, behavior:'smooth'});
@@ -6871,6 +6904,123 @@ var JOGE = (function(){
     },50);
   };
   render();
+})();
+</script>
+
+<!-- 院内ミーティング（#meeting、各月へは #meeting/<YYYY-MM>）。閲覧専用（localStorage に保存しない） -->
+<div class="page" id="pg-meeting">
+  <div class="mt-intro">毎月の院内ミーティングで決めたことを残す場所です。チーム別のPDCA（毎月第2週・15分）とは別の集まりです。</div>
+  <div id="mt-list"></div>
+</div>
+
+<script>
+/* ==============================================
+   院内ミーティング
+   ★ 毎月の内容は LIST に1件足す（並びは id の新しい順に自動でそろう）。足したら DATA_META.meeting.updated を今日の日付にする。
+     id＝'YYYY-MM'、date＝開催日、kw＝横断検索だけに使う語、body＝[{h:見出し（省くと区切り線だけ）, warn:true で赤い枠, c:[段落の文字列 または {ul:[…]} または {ol:[…]} または {head:[…], tbl:[[項目, 内容], …]}]}]
+     ol の項目は [小見出し, 本文] でもよい。tbl は2列なら表、3列なら1行ずつの枠（iPhone の幅で読めるように）で出す
+     公開URLに出るため、実際の事例・患者さんやスタッフが特定できる内容は書かない
+   ============================================== */
+var MEETING_LOG = (function(){
+  var LIST = [
+    {id:'2026-12', date:'12/16', title:'カスハラ対応', kw:'カスハラ カスタマーハラスメント ハラスメント クレーム 迷惑行為',
+     body:[
+      {h:'基本方針', c:[
+        '当院は、患者さんやご家族の正当なご意見・ご要望には誠実に耳を傾けます。一方で、スタッフの尊厳や安全を損なう言動（カスタマーハラスメント）には、クリニックとして毅然と対応し、スタッフを第一に守ります。',
+        {ul:['カスハラを受けたスタッフを一人にしません',
+             '対応はその場のスタッフの我慢や判断に任せず、クリニックのルールに沿って行います',
+             '相談・報告したことを理由に、不利益な扱いをすることはありません']},
+        '2026年10月1日に施行された改正労働施策総合推進法に基づくカスハラ防止措置の一つとして定めます。'
+      ]},
+      {h:'カスハラとは', c:[
+        '次の3つがそろったものをカスハラとします。',
+        '①患者さん・ご家族など来院者や電話の相手の言動で、',
+        '②社会通念上許される範囲を超えており、',
+        '③スタッフが働く環境が害されるもの。',
+        '電話・SNS・口コミサイトでの言動も含みます。',
+        {head:['種類','当院で起こりうる例'], tbl:[
+          ['暴言・威圧','大声で怒鳴る、人格を否定する、「名前を覚えたぞ」と言う'],
+          ['長時間・しつこい','同じ苦情で長時間居座る、何度も電話をかけてくる'],
+          ['無理な要求','順番を飛ばせ、土下座しろ、医師の判断を超えて薬を出せと迫る'],
+          ['暴力・脅し','物を投げる・叩く、「ネットに書くぞ」「訴えるぞ」で要求を通そうとする'],
+          ['性的な言動','体に触る、性的な発言、スタッフの個人の連絡先をしつこく聞く'],
+          ['ネット上の中傷','口コミやSNSで、スタッフを名指しして中傷する']]},
+        '正当なご意見はカスハラではありません。待ち時間が長いことへの不満、説明が分かりにくいという指摘、会計の間違いの指摘などは、接遇の問題として丁寧に対応します。',
+        '判断の目安は「要求の中身が妥当か」と「言い方・手段が妥当か」の2点で、どちらかが度を越えればカスハラとして扱います。'
+      ]},
+      {h:'【重要】現場での対応ルール', warn:true, c:[
+        '一人で抱えず、段階を踏んで上の人に引き継ぎます。',
+        {ol:[
+          ['最初の対応（受付・看護師）','まず話を聞いて、事実を確かめます。謝るのは「ご不快な思いをさせたこと」についてだけにし、要求をその場で約束したり即答したりしません。'],
+          ['交代（10分を超えた時点、または暴言が出た時点）','「担当の者に代わります」と伝え、マネージャーに引き継ぎます。ここからは必ず2人以上で対応します。'],
+          ['院長の対応','診療や処方に関わる要求、マネージャーが対応しても収まらない場合は院長が出ます。'],
+          ['お引き取りのお願い・電話を切る','「これ以上はご対応できません。お引き取りください」と2回伝えても続く場合は、対応を打ち切ります。電話は「これで失礼します」と予告してから切ります。'],
+          ['警察に通報（110番）','暴力、物を壊す、脅す、お引き取りをお願いしても帰らない場合は、迷わず通報します。マネージャーや院長がいなくても、その場のスタッフの判断で通報してかまいません。']]},
+        '別室でお話を聞くときは必ず2人で入り、スタッフが出口側に座ります。'
+      ]},
+      {h:'場面別の対応', c:[
+        {head:['場面','対応','使えるひと言'], tbl:[
+          ['受付で大声を出す','他の患者さんから離れた場所へ2人で案内する','「お話を伺いますので、こちらへどうぞ」'],
+          ['長い電話・何度も電話してくる','相手の名前と用件を記録し、目安の15分を超えたら打ち切る','「お時間となりましたので、本日はここまでとさせていただきます」'],
+          ['待ち時間に怒っている','多くは正当な不満。順番予約の番号で今の待ち状況を具体的に伝える。順番の入れ替えには応じない','「お待たせして申し訳ありません。今〇番の方を診察中です」'],
+          ['「ネットに書くぞ」「訴えるぞ」','脅しで要求は変えない。内容はご意見として受け止める','「ご意見として承ります」'],
+          ['体に触る・性的な発言','その場で担当を代わる。以後は別のスタッフか院長が対応する','「これ以降は別の者が対応いたします」'],
+          ['口コミ・SNSで名指しの中傷','書いた本人に反論しない。マネージャーに報告し、院として削除依頼を検討する','（なし）']]}
+      ]},
+      {h:'記録・報告・相談窓口', c:[
+        'カスハラがあった日は、その日のうちに記録を残します。',
+        {ul:['記録すること：日時、患者さんのID、言われた言葉（そのまま）、対応したスタッフ、どう対応したか、警察への通報の有無',
+             '相談窓口：まずマネージャー。マネージャー自身が対象のときや言いにくいときは、院長に直接相談してかまいません。',
+             '共有：月例ミーティングで、名前を伏せて事例を共有し、ルールを見直します。']}
+      ]},
+      {h:'【重要】スタッフを守る約束', warn:true, c:[
+        {ul:['被害を受けたスタッフは、その場を離れて休憩してよい',
+             'その患者さんへの次回以降の対応は、別のスタッフが担当する',
+             '必要なら勤務の調整や、後日の個別面談を行う',
+             '「我慢して」「とにかく謝って」とは言わない',
+             '相談・報告したこと、事実を話したことを理由に、評価や待遇に不利益な扱いをしない']}
+      ]},
+      {h:'当院で決めた運用', c:[
+        {head:['項目','当院の決定'], tbl:[
+          ['マネージャーに交代する目安','10分を超えた時点、または暴言が出た時点'],
+          ['電話を打ち切る目安','15分'],
+          ['録音・録画','防犯カメラを使用し、「防犯カメラ作動中」と掲示する'],
+          ['警察への通報','その場のスタッフ誰の判断でも可'],
+          ['診療をお断りする場合','迷惑行為が続く患者さんについて、院長が個別に判断する'],
+          ['患者さんへの周知','方針を院内に掲示し、ホームページにも載せる'],
+          ['記録の書式と保管','マネージャーが決めて管理する'],
+          ['外部の相談先','医師会']]}
+      ]},
+      {c:[
+        '医療現場では、医師・看護師・受付スタッフ、全ての職員が一丸となって患者さんの健康を支えています。スタッフが安心して働ける環境があってこそ、質の良い医療、心のこもった接遇が提供できると考えています。'
+      ]}
+     ]}
+  ];
+  LIST.sort(function(a,b){ return a.id<b.id ? 1 : -1; });
+  function ym(id){ var p=id.split('-'); return p[0]+'年'+(+p[1])+'月'; }
+  function text(m){ return m.body.map(function(s){ return [s.h||''].concat(s.c.map(function(x){ return typeof x==='string' ? x : x.tbl ? x.tbl.map(function(r){ return r.join('：'); }).join(' ') : (x.ul||x.ol).map(function(t){ return typeof t==='string' ? t : t.join('：'); }).join(' '); })).join(' '); }).join(' '); }
+  return {LIST:LIST, ym:ym, text:text};
+})();
+(function(){
+  function e(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function li(a){ return a.map(function(t){ return '<li>'+(typeof t==='string' ? e(t) : '<b>'+e(t[0])+'</b><br>'+e(t[1]))+'</li>'; }).join(''); }
+  function table(x){
+    if(x.head.length===3) return x.tbl.map(function(r){ return '<div class="mt-case"><div class="mt-ct"><small>'+e(x.head[0])+'</small>'+e(r[0])+'</div><dl><dt>'+e(x.head[1])+'</dt><dd>'+e(r[1])+'</dd><dt>'+e(x.head[2])+'</dt><dd class="say">'+e(r[2])+'</dd></dl></div>'; }).join('');
+    return '<table><thead><tr>'+x.head.map(function(t){ return '<th scope="col">'+e(t)+'</th>'; }).join('')+'</tr></thead><tbody>'
+    + x.tbl.map(function(r){ return '<tr><th scope="row">'+e(r[0])+'</th><td>'+e(r[1])+'</td></tr>'; }).join('')+'</tbody></table>'; }
+  function part(x){ return x.tbl ? table(x) : typeof x==='string' ? '<p>'+e(x)+'</p>' : x.ol ? '<ol>'+li(x.ol)+'</ol>' : '<ul>'+li(x.ul)+'</ul>'; }
+  document.getElementById('mt-list').innerHTML = MEETING_LOG.LIST.map(function(m,i){
+    return '<details id="mt-'+e(m.id)+'"'+(i===0?' open':'')+'><summary><span class="d">'+e(MEETING_LOG.ym(m.id))+'（'+e(m.date)+'）</span><span class="t">'+e(m.title)+'</span></summary><div class="mt-b">'
+      + m.body.map(function(s){ return '<section'+(s.warn?' class="mt-warn"':'')+'>'+(s.h?'<h3>'+e(s.h)+'</h3>':'')+s.c.map(part).join('')+'</section>'; }).join('')
+      + '</div></details>';
+  }).join('');
+  /* #meeting/<YYYY-MM> でその月を開く */
+  window.meetingGo = function(id){
+    var el = id && document.getElementById('mt-'+id); if(!el) return;
+    el.open = true;
+    if(window.routeSet) routeSet('meeting/'+id, true);
+    setTimeout(function(){ el.scrollIntoView({block:'start'}); },50);
+  };
 })();
 </script>
 
@@ -7302,7 +7452,7 @@ var AGE = (function(){
     el.classList.toggle('open', open);
     el.querySelector('.ag-head').setAttribute('aria-expanded', open);
     el.querySelector('.ag-body').innerHTML = open ? detail(d) : '';
-    if(open && window.routeSet) routeSet('age/'+id, true);
+    if(open && window.routeSet) routeSet('kusuri/age/'+id, true);
   }
 
   /* ===== 体重換算 ===== */
@@ -7368,7 +7518,7 @@ var AGE = (function(){
     ageGo('calc');
   }
 
-  /* #age/<薬剤id> で薬剤カードを開く。#age/list・#age/calc は章の先頭へ */
+  /* #kusuri/age/<薬剤id> で薬剤カードを開く。#kusuri/age/list・#kusuri/age/calc は章の先頭へ */
   window.ageGo = function(sub){
     if(!sub) return;
     var target = sub==='list' ? 'ag-list-h' : sub==='calc' ? 'ag-calc-h' : 'ag-'+sub;
@@ -7377,7 +7527,7 @@ var AGE = (function(){
       toggle(sub, true);
     }
     var el=document.getElementById(target); if(!el) return;
-    if(window.routeSet) routeSet('age/'+sub, true);
+    if(window.routeSet) routeSet('kusuri/age/'+sub, true);
     setTimeout(function(){
       var hdr=document.querySelector('.hdr'); var off=(hdr?hdr.offsetHeight:0)+10;
       window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off, behavior:'smooth'});
@@ -7389,7 +7539,7 @@ var AGE = (function(){
     var d=null;
     AGE.DRUGS.forEach(function(x){ if(x.link && x.link.sec===sec && (x.link.id===key || x.link.name===key)) d=x; });
     if(!d) return '';
-    return '<div class="canon-xref" style="margin-top:12px"><span>使用可能年齢'+(d.ind?'（適応症別）':'')+'と規格は <b>年齢・用量</b> にあります。</span>'
+    return '<div class="canon-xref" style="margin-top:12px"><span>使用可能年齢'+(d.ind?'（適応症別）':'')+'と規格は <b>くすり › 年齢・用量</b> にあります。</span>'
       + '<button type="button" style="min-height:44px" onclick="event.stopPropagation();switchTab(\'age\');ageGo(\''+d.id+'\')">開く ›</button></div>';
   };
 
@@ -7435,7 +7585,7 @@ var AGE = (function(){
     <p>薬価は参考値です（<span id="bj-asof"></span>）。3割負担の月額は薬価だけからの単純計算で、診察料・検査料・調剤料などは含みません。</p>
     <p>1か月の自己負担が上限額を超えた分は、高額療養費制度の対象になります（上限額は年齢・所得で異なります）。</p></div>
   <div class="bj-intro">生物学的製剤・JAK阻害薬など全身療法の<b>薬価・副作用・作用機序・効果発現</b>と<b>使い分け比較表</b>です。<b>閲覧専用</b>です。
-    このタブには<b>用法・用量・対象年齢を載せていません</b>。用量と年齢は「年齢・用量」タブ（添付文書準拠）か添付文書で確認してください。最終判断は医師が行います。</div>
+    このタブには<b>用法・用量・対象年齢を載せていません</b>。用量と年齢は「くすり › 年齢・用量」（添付文書準拠）か添付文書で確認してください。最終判断は医師が行います。</div>
   <div class="bj-chnav" id="bj-chnav"><button type="button" data-g="list">薬剤一覧 ↓</button><button type="button" data-g="compare">使い分け比較表 ↓</button></div>
   <div class="bj-tools">
     <input class="bj-q" id="bj-q" type="search" placeholder="薬剤名・一般名・標的・副作用で検索" autocomplete="off">
@@ -7670,7 +7820,7 @@ var BIOJAK = (function(){
     var a=null, sid=d.staff, s=null;
     if(d.age) AGE.DRUGS.forEach(function(x){ if(x.id===d.age) a=x; });
     if(a && a.link && a.link.sec==='staff') sid=a.link.id;
-    else if(a) return {src:'年齢・用量', lines:[].concat(a.notes||[])};
+    else if(a) return {src:'くすり › 年齢・用量', lines:[].concat(a.notes||[])};
     if(sid && window.DRUGS) window.DRUGS.forEach(function(x){ if(x.id===sid) s=x; });
     return s ? {src:'医師', lines:s.dosage||[]} : {src:'', lines:[]};
   }
@@ -7805,7 +7955,7 @@ var BIOJAK = (function(){
       h+='<div class="canon-xref" style="margin-top:10px"><span><b>'+e(s.name)+'</b>（医師 › 新薬・専門薬剤）とあわせて見る：'+e(r.t)+'</span>'
         + '<button type="button" style="min-height:44px" data-go-staff="'+e(s.id)+'">開く ›</button></div>';
     });
-    if(d.age)       h+='<button type="button" class="bj-btn" data-go-age="'+e(d.age)+'">用法・用量・使用可能年齢は「年齢・用量」で確認 ›</button>';
+    if(d.age)       h+='<button type="button" class="bj-btn" data-go-age="'+e(d.age)+'">用法・用量・使用可能年齢は「くすり › 年齢・用量」で確認 ›</button>';
     else if(d.staff) h+='<button type="button" class="bj-btn" data-go-staff="'+e(d.staff)+'">用法・用量は「医師」で確認 ›</button>';
     else             h+='<div class="bj-none">このアプリに用法・用量の登録はありません。添付文書で確認してください。</div>';
     return h;
@@ -8008,9 +8158,10 @@ function kensaGo(id, sec){
 //   ★ 各タブのデータ（薬剤・用量・製品・説明文）を直したら、そのタブの updated を必ず今日の日付にする。
 //   updated から STALE_MONTHS か月を超えたタブには「更新なし」の注意が自動で出る。
 // ==============================================
-var APP_VERSION = '3.18';
+var APP_VERSION = '3.19';
 var STALE_MONTHS = 12;
 var DATA_META = {
+  meeting:  {updated:'2026-12-23', check:'院内ミーティングの決定事項（院長の原稿）'},
   guidance: {updated:'2026-11-24', check:'各疾患の最新ガイドライン',
              parts:[{n:'疾患別の生活指導', updated:'2026-11-23'},{n:'抗炎症の食事ガイド', updated:'2026-10-05'},{n:'インターバル速歩', updated:'2026-10-05'},{n:'食べもの早見表（汗で痒くなる方へ）', updated:'2026-11-23'},{n:'1週間の食事とかゆみの記録', updated:'2026-11-24'}]},
   products: {updated:'2026-12-05', check:'各製品の添付資料・メーカー情報'},
@@ -9262,7 +9413,7 @@ var PRODUCTS = [
       {n:'関連：看護師 › フットケアの手順と注意', d:'肥厚爪の処置（フットケア外来の主対象）。肥厚爪はネイルアクトの装着の要注意ケース', go:'footcare'},
     ],
   },
-  /* セタフィル：price（{yen, vol, unit, tax}）は 外用薬 › 保湿剤の負担比較（MOIST_COST）が読み込む正本。価格はここだけに書く。
+  /* セタフィル：price（{yen, vol, unit, tax}）は くすり › 外用薬 › 保湿剤の負担比較（MOIST_COST）が読み込む正本。価格はここだけに書く。
      usage・recommend が空の欄は表示しない */
   {
     id: 'cetaphil',
@@ -9280,10 +9431,10 @@ var PRODUCTS = [
     usage: [],
     recommend: [],
     points: [
-      '費用を聞かれたときは、外用薬 › 保湿剤の負担比較で、保険で処方する保湿剤（ヘパリン類似物質）と薬剤料を並べて見られる（下のリンク）',
+      '費用を聞かれたときは、くすり › 外用薬 › 保湿剤の負担比較で、保険で処方する保湿剤（ヘパリン類似物質）と薬剤料を並べて見られる（下のリンク）',
     ],
     links: [
-      {n:'関連：外用薬 › 保湿剤の負担比較', d:'セタフィル・後発品・ヒルドイドの1gあたり・473gあたりの負担（薬剤料のみの概算）', go:'moistcost'},
+      {n:'関連：くすり › 外用薬 › 保湿剤の負担比較', d:'セタフィル・後発品・ヒルドイドの1gあたり・473gあたりの負担（薬剤料のみの概算）', go:'moistcost'},
     ],
   },
   /* パイオネックスゼロ：sizes と price は 医師 › 円皮鍼 の患者用パンフ3枚（肩こり・顎関節症・睡眠）の「使うもの」の正本。
@@ -9324,8 +9475,10 @@ var PRODUCTS = [
 // ==============================================
 // ==============================================
 // 画面の状態を URL ハッシュに残す（リロード・Safari 切替・戻るボタン対応）
-//   #<tab>                 例: #topical
-//   #<tab>/<sub>           例: #products/hydroquinone, #topical/mix, #joge/duac, #age/dupixent（#age/calc は体重換算）
+//   #<tab>                 例: #findings
+//   #<tab>/<sub>           例: #products/hydroquinone, #meeting/2026-12
+//   #kusuri/<小タブ>/<sub> くすりタブの小タブ。例: #kusuri/topical/mix, #kusuri/joge/duac, #kusuri/age/dupixent（#kusuri/age/calc は体重換算）
+//                          旧形式（#topical/… #joge/… #age/…）は routeNorm() が新形式に置き換える
 //   #doctor/<小タブ>/<sub> 医師タブの小タブ。例: #doctor/kensa/bio, #doctor/patch, #doctor/biojak/dupixent, #doctor/vitamin/table, #doctor/allergy/view39
 //                          （#doctor/staff/<薬剤id> は新薬・専門薬剤の詳細）
 //   #nurse/<小タブ>        看護師タブの小タブ。#nurse/pdca, #nurse/airmat, #nurse/footcare
@@ -9368,7 +9521,8 @@ function routeBack(fallback){
      #kensa/bio → #doctor/kensa/bio、#patch → #doctor/patch、#pdca → #nurse/pdca
      #staff/patch → #doctor/patch、#staff/pdca → #nurse/pdca、#staff → #doctor/staff、#staff/<薬剤id> → #doctor/staff/<薬剤id>
      #kasan → #reception/kasan、#reception → #reception/pdca
-     小タブ名のない #doctor は検査パネル、#reception と #nurse は PDCA帳を開く */
+     #topical/mix → #kusuri/topical/mix、#joge/duac → #kusuri/joge/duac、#age/calc → #kusuri/age/calc
+     小タブ名のない #doctor は検査パネル、#kusuri は外用薬、#reception と #nurse は PDCA帳を開く */
 function routeNorm(path){
   var seg = path.split('/'), h = seg[0], s = seg[1];
   if(h === 'staff'){
@@ -9377,6 +9531,7 @@ function routeNorm(path){
   }
   if(TAB_GROUP[h] && TAB_GROUP[h] !== h) return TAB_GROUP[h]+'/'+path;
   if(h === 'doctor' && !s) return 'doctor/kensa';
+  if(h === 'kusuri' && !s) return 'kusuri/topical';
   if(h === 'reception' && !s) return 'reception/pdca';
   if(h === 'nurse' && !s) return 'nurse/pdca';
   return path;
@@ -9387,7 +9542,7 @@ function routeApply(path){
   var legacy = moved !== path;
   path = moved;
   var seg = path.split('/'), tab = seg[0], sub = seg.slice(1).join('/');
-  var gs = (tab === 'doctor' || tab === 'reception' || tab === 'nurse') ? groupSub(tab, seg[1]) : null;
+  var gs = (tab === 'doctor' || tab === 'kusuri' || tab === 'reception' || tab === 'nurse') ? groupSub(tab, seg[1]) : null;
   if(gs){ tab = gs; sub = seg.slice(2).join('/'); }
   if(legacy){ try{ history.replaceState({r:path}, '', '#'+path); localStorage.setItem(ROUTE_LS, path); }catch(e){} }
   ROUTE.applying = true;
@@ -9413,6 +9568,7 @@ function routeApply(path){
     else if(tab === 'allergy'){ var ab=document.querySelector('#pg-allergy > .alg-seg button:nth-child('+({avoid:1,view39:2,topics:3}[sub]||1)+')'); if(ab) algView(sub, ab); }
     else if(tab === 'guidance' && (sub === 'diet' || sub === 'kiroku' || sub === 'walk' || sub === 'sweat' || sub === 'tsubo')){ guideChGo(sub); }
     else if(tab === 'enpishin'){ enpishinGo(sub); }
+    else if(tab === 'meeting'){ meetingGo(sub); }
     /* guidance/result は選択内容を持たないので入力画面のまま */
   } finally { ROUTE.applying = false; ROUTE.cur = path; }
 }
@@ -9434,10 +9590,10 @@ function routeInit(){
 
 var TAB_PAGES = {guidance:'pg-input', products:'pg-products', staff:'pg-staff', topical:'pg-topical',
   vitamin:'pg-vitamin', patch:'pg-patch', allergy:'pg-allergy', findings:'pg-findings', kensa:'pg-kensa', joge:'pg-joge', age:'pg-age', biojak:'pg-biojak',
-  reception:'pg-reception', kasan:'pg-kasan', sentei:'pg-sentei', pdca:'pg-pdca', airmat:'pg-airmat', footcare:'pg-footcare', enpishin:'pg-enpishin'};
-// タブバーに出さず、親タブ（医師＝doctor、受付＝reception、看護師＝nurse）の小タブとして開く画面（switchTab('biojak') 等はそのまま使える）
+  reception:'pg-reception', kasan:'pg-kasan', sentei:'pg-sentei', pdca:'pg-pdca', airmat:'pg-airmat', footcare:'pg-footcare', enpishin:'pg-enpishin', meeting:'pg-meeting'};
+// タブバーに出さず、親タブ（くすり＝kusuri、医師＝doctor、受付＝reception、看護師＝nurse）の小タブとして開く画面（switchTab('biojak') 等はそのまま使える）
 // 'staff' は医師タブの小タブ「新薬・専門薬剤」の画面。'reception' は受付タブの小タブ「PDCA帳」の画面
-var TAB_GROUP = {kensa:'doctor', patch:'doctor', allergy:'doctor', biojak:'doctor', staff:'doctor', vitamin:'doctor', enpishin:'doctor',
+var TAB_GROUP = {topical:'kusuri', joge:'kusuri', age:'kusuri', kensa:'doctor', patch:'doctor', allergy:'doctor', biojak:'doctor', staff:'doctor', vitamin:'doctor', enpishin:'doctor',
   reception:'reception', kasan:'reception', sentei:'reception', pdca:'nurse', airmat:'nurse', footcare:'nurse'};
 // ハッシュ上の小タブ名が画面の名前と違うもの（#reception/pdca → 画面 'reception'。看護師の 'pdca' と同じ台帳）
 var SUB_NAME = {reception:'pdca'};
@@ -9460,9 +9616,9 @@ function switchTab(tab) {
   var kw = (tab === 'kensa') ? kensaWin() : null;
   routeSet(kw ? kw.KENSA.path() : routeBase(tab));
 }
-/* 医師タブ・看護師タブの小タブ。薬剤詳細（pg-staff-detail）を開いている間も「新薬・専門薬剤」を点灯させたまま出す */
+/* 医師・くすり・受付・看護師タブの小タブ。薬剤詳細（pg-staff-detail）を開いている間も「新薬・専門薬剤」を点灯させたまま出す */
 function staffSubPaint(tab){
-  [['doctor','staff-sub'],['reception','reception-sub'],['nurse','nurse-sub']].forEach(function(p){
+  [['doctor','staff-sub'],['kusuri','kusuri-sub'],['reception','reception-sub'],['nurse','nurse-sub']].forEach(function(p){
     var bar = document.getElementById(p[1]); if(!bar) return;
     bar.hidden = TAB_GROUP[tab] !== p[0];
     bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.sub === tab); });
@@ -9566,7 +9722,7 @@ function goBackProd() { routeBack('products'); }
 
 /* 当院製品の links の行き先。patch-nickel：医師 › パッチのアレルゲン一覧を「ニッケル」で絞り込む（iframe が未読込なら読込後に）
    sweat：生活指導 › 汗で痒くなる方へ 食べもの早見表の章
-   moistcost：外用薬 › 保湿剤の負担比較
+   moistcost：くすり › 外用薬 › 保湿剤の負担比較
    footcare：看護師 › フットケアの手順と注意
    prod:<id>：当院製品の別のカード（アスタキサンチン配合ジェル ⇔ アスタリールACT） */
 function prodLinkGo(go) {
@@ -9838,7 +9994,7 @@ var DRUGS = [
       '妊婦：有益性が上回る場合のみ（動物実験で大量曝露時に胚・胎児への影響）',
       '授乳：継続の可否を検討（乳汁移行データなし）',
       '12歳未満、12歳以上でも体重40kg未満の小児は臨床試験なし',
-      '新有効成分のため、薬価収載から1年間は投薬期間14日の制限（いつまでかは処方上限タブ）',
+      '新有効成分のため、薬価収載から1年間は投薬期間14日の制限（いつまでかは くすり › 処方上限）',
     ],
     points: [
       'IL-23受容体に結合して受容体側を遮断する。既存の注射剤（グセルクマブ等の抗IL-23p19抗体、ウステキヌマブ）はリガンド側を中和するので、作用点が異なる',
@@ -9908,7 +10064,7 @@ var DRUGS = [
       '副作用（1〜5%未満）：上気道感染、点状出血',
       '副作用（1%未満）：紫斑、挫傷、斑状出血、鼻出血、歯肉出血',
       '副作用（頻度不明）：結膜出血',
-      '新有効成分のため、薬価収載から1年間は投薬期間14日の制限（いつまでかは処方上限タブ）',
+      '新有効成分のため、薬価収載から1年間は投薬期間14日の制限（いつまでかは くすり › 処方上限）',
     ],
     points: [
       'BTK（ブルトン型チロシンキナーゼ）阻害薬。マスト細胞・好塩基球の活性化を抑える',
@@ -10194,7 +10350,7 @@ var drugs=[
    caution:"尿素はびらん・亀裂部にしみる",
    tags:["毎日","土台","プロアクティブの基本"],
    nurse:["『薬を塗らない日も保湿だけは毎日』を最重要メッセージに。","入浴後すぐ、乾く前に塗ると効果的。","ケチらずたっぷり、を具体量（FTU）で示す。"],
-   xref:{go:"moistcost", t:"費用を聞かれたときの比較（ヒルドイド・後発品・セタフィル。選定療養を含む）は <b>外用薬 › 保湿剤の負担比較</b> にあります。"}}
+   xref:{go:"moistcost", t:"費用を聞かれたときの比較（ヒルドイド・後発品・セタフィル。選定療養を含む）は <b>くすり › 外用薬 › 保湿剤の負担比較</b> にあります。"}}
 ];
 
 /* ---------- 当院製剤 ---------- */
@@ -10389,7 +10545,7 @@ tabs.forEach(function(t){
     /* 小タブの並びは横スクロール。右端の小タブ（保湿剤の負担比較など）を開いたときも、選んだ小タブが見えるように寄せる */
     var nv=t.parentNode; nv.scrollLeft+=t.getBoundingClientRect().left-nv.getBoundingClientRect().left-16;
     window.scrollTo(0,0);
-    if(window.routeSet) routeSet("topical/"+t.dataset.tab);
+    if(window.routeSet) routeSet("kusuri/topical/"+t.dataset.tab);
   };
 });
 
@@ -11961,8 +12117,8 @@ if(!input||!box) return;
 
 var INDEX=null;          // [{sec, icon, title, sub, raw, hay, go}]
 var MAX_PER_SEC=15;
-var SEC_ORDER=['topical','joge','staff','age','biojak','kensa','products','vitamin','enpishin','guidance','findings','allergy','patch','kasan','sentei','reception','pdca','airmat','footcare'];
-var SEC_LABEL={topical:'外用薬', joge:'処方上限', staff:'医師 › 新薬・専門薬剤', age:'年齢・用量', biojak:'医師 › バイオ・JAK', kensa:'医師 › 検査パネル', products:'当院製品', vitamin:'医師 › ビタミン剤（内服）',
+var SEC_ORDER=['topical','joge','staff','age','biojak','kensa','products','vitamin','enpishin','guidance','findings','allergy','patch','kasan','sentei','reception','pdca','airmat','footcare','meeting'];
+var SEC_LABEL={meeting:'ミーティング', topical:'くすり › 外用薬', joge:'くすり › 処方上限', staff:'医師 › 新薬・専門薬剤', age:'くすり › 年齢・用量', biojak:'医師 › バイオ・JAK', kensa:'医師 › 検査パネル', products:'当院製品', vitamin:'医師 › ビタミン剤（内服）',
   guidance:'生活指導', findings:'所見別ナビ', allergy:'医師 › 食物アレルギー', patch:'医師 › パッチテスト',
   kasan:'受付 › 加算', sentei:'受付 › 選定療養', reception:'受付 › PDCA帳', pdca:'看護師 › PDCA帳', airmat:'看護師 › エアマットレス', footcare:'看護師 › フットケア', enpishin:'医師 › 円皮鍼'};
 
@@ -12023,26 +12179,26 @@ function build(){
      ['azelaic','アゼライン酸 判定フロー','AZAクリア セラム ざ瘡 にきび 酒皶 マラセチア 色素沈着 妊娠'],
      ['moistcost','保湿剤の負担比較（ヒルドイド・後発品・セタフィル）','保湿剤 保湿 負担 費用 自己負担 窓口負担 薬剤料 3割 1割 薬価 ヒルドイド ヘパリン類似物質 後発品 ジェネリック セタフィル 選定療養 長期収載品 特別の料金 先発品 ヒルドイドフォーム フォーム 泡 スプレー 泡状スプレー 92g 100g 規格 処方の書き方 '+(window.MOIST_COST?MOIST_COST.NOTES.join(' ')+' '+MOIST_COST.RX.items.map(function(it){ return it.t+' '+(it.d||''); }).join(' '):'')]
     ].forEach(function(r){
-      add('topical','📑','外用薬 › '+r[1],'',[r[2]],function(){ switchTab('topical'); __topical.jump(r[0]); });
+      add('topical','📑','くすり › 外用薬 › '+r[1],'',[r[2]],function(){ switchTab('topical'); __topical.jump(r[0]); });
     });
   }
   /* 処方上限（薬剤名・分類名のどちらでも引けるよう、薬剤に分類名を、分類に薬剤名を含める） */
   if(window.JOGE){
-    add('joge','📏','処方上限 › 基本ルール（外用薬・内服薬 共通）',JOGE.RULES.join('・'),['処方日数 長期処方 3か月 90日 次回受診'],function(){ switchTab('joge'); jogeGo('rules-box'); });
-    add('joge','📏','処方上限 › 外用薬',JOGE.TRULES.join('・'),['外用 塗布部位 処方上限'],function(){ switchTab('joge'); jogeGo('gaiyo'); });
-    add('joge','💊','処方上限 › 内服薬の処方日数',JOGE.ORAL.map(function(o){ return o.c+'：'+o.d+(o.dd?'（'+o.dd+'）':''); }).join('／'),
+    add('joge','📏','くすり › 処方上限 › 基本ルール（外用薬・内服薬 共通）',JOGE.RULES.join('・'),['処方日数 長期処方 3か月 90日 次回受診'],function(){ switchTab('joge'); jogeGo('rules-box'); });
+    add('joge','📏','くすり › 処方上限 › 外用薬',JOGE.TRULES.join('・'),['外用 塗布部位 処方上限'],function(){ switchTab('joge'); jogeGo('gaiyo'); });
+    add('joge','💊','くすり › 処方上限 › 内服薬の処方日数',JOGE.ORAL.map(function(o){ return o.c+'：'+o.d+(o.dd?'（'+o.dd+'）':''); }).join('／'),
       ['内服 内服薬 飲み薬 処方日数 長期処方 90日 1か月 2か月 3か月 仕事 遠方 引っ越し 出産'],function(){ switchTab('joge'); jogeGo('naifuku'); });
     var jgName={}; JOGE.GROUPS.forEach(function(g){ jgName[g.id]=g.n; });
     JOGE.DRUGS.forEach(function(d){
       var c=d.chk?JOGE.CHK[d.chk]:null;
       add('joge','📏',d.n,jgName[d.g]+'・上限 '+d.lim+(c?'（要確認：'+c.l+'）':''),[d.size,d.per,d.note,'処方上限'],function(){ switchTab('joge'); jogeGo(d.id); });
     });
-    add('joge','⏱','処方上限 › 新薬の投薬期間制限（14日）',JOGE.NEW_RULE,[JOGE.NEW.map(function(d){ return d.n+' '+d.gen; }),'新有効成分 新医薬品 14日 投薬期間 処方日数 薬価収載 1年'],function(){ switchTab('joge'); jogeGo('shinki'); });
+    add('joge','⏱','くすり › 処方上限 › 新薬の投薬期間制限（14日）',JOGE.NEW_RULE,[JOGE.NEW.map(function(d){ return d.n+' '+d.gen; }),'新有効成分 新医薬品 14日 投薬期間 処方日数 薬価収載 1年'],function(){ switchTab('joge'); jogeGo('shinki'); });
     JOGE.NEW.forEach(function(d){
       add('joge','⏱',d.n+'（14日制限）','1回14日分まで・'+d.endL,[d.gen,d.note,'新有効成分 投薬期間 処方日数 処方上限'],function(){ switchTab('joge'); jogeGo(d.id); });
     });
     JOGE.GROUPS.forEach(function(g){
-      add('joge','📏','処方上限 › '+g.n,JOGE.DRUGS.filter(function(d){ return d.g===g.id; }).map(function(d){ return d.n; }).join('・'),[],function(){ switchTab('joge'); jogeGo(g.id); });
+      add('joge','📏','くすり › 処方上限 › '+g.n,JOGE.DRUGS.filter(function(d){ return d.g===g.id; }).map(function(d){ return d.n; }).join('・'),[],function(){ switchTab('joge'); jogeGo(g.id); });
     });
   }
   /* 年齢・用量（薬剤ごと＋体重換算） */
@@ -12050,7 +12206,7 @@ function build(){
     AGE.DRUGS.forEach(function(d){
       add('age','👶',d.n,d.gen+'・'+AGE.ageText(d),[d.cat,d.form,d.rt,d.notes,d.imp,d.combo,d.cap?[d.cap.h,d.cap.items]:'',d.renal?[d.renal.h,d.renal.rows,d.renal.notes,'腎機能 eGFR 腎障害']:'',(d.resp||[]).map(function(r){ return r.i+' '+r.t; }),d.hold,d.specs,'使用可能年齢 年齢制限 小児 何歳から'],function(){ switchTab('age'); ageGo(d.id); });
     });
-    add('age','⚖️','年齢・用量 › 体重換算の計算',AGE.DRUGS.filter(function(d){ return d.kg; }).map(function(d){ return d.n; }).join('・'),
+    add('age','⚖️','くすり › 年齢・用量 › 体重換算の計算',AGE.DRUGS.filter(function(d){ return d.kg; }).map(function(d){ return d.n; }).join('・'),
       ['体重換算 mg/kg 小児用量 計算 規格換算'],function(){ switchTab('age'); ageGo('calc'); });
   }
   /* バイオ・JAK（薬価・副作用・作用機序・効果発現） */
@@ -12174,6 +12330,9 @@ function build(){
   add('sentei','💊','長期収載品の選定療養（特別の料金）','受付 › 選定療養。徴収しない場合・受付が間違えやすいところ',
       ['選定療養 長期収載品 特別の料金 後発品 先発品 先発医薬品 ジェネリック 一部負担金 価格差 2分の1 消費税 公費 生活保護 医療上の必要 在庫 ヒルドイド', stPg?stPg.textContent:''],
       function(){ switchTab('sentei'); });
+  MEETING_LOG.LIST.forEach(function(m){
+    add('meeting','🗓',MEETING_LOG.ym(m.id)+' '+m.title,'院内ミーティング（'+m.date+'）',[m.kw||'','ミーティング 会議',MEETING_LOG.text(m)],function(){ switchTab('meeting'); meetingGo(m.id); });
+  });
   add('pdca','📒','PDCA帳（看護師）','受付タブと同じ台帳',pdcaHay,function(){ switchTab('pdca'); });
   /* エアマットレス（静的ページ。概要1件＋見出しごとに引けるようにする。本文はページの文字から読む） */
   add('airmat','🛏','エアマットレス 設定ガイド','往診先で設定を確認（動作切替×身体保持モード）',
