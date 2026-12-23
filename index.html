@@ -7609,7 +7609,7 @@ var AGE = (function(){
           剤の id をキーにすると、その剤だけ別の時点にできる。文字列なら時点の欄にそのまま表示、
           {src:出典, from:'YYYY-MM-DD', oldL:現行薬価の表記, newL:新薬価の表記} なら改定前後を併記し、
           端末の日付が from 以降なら新薬価を主表示にする（price の3つ目に新薬価を書く）。
-          {chk:表記} なら確認済みの確定値として表示する（どの改定の値か確認していないときは、改定年度ではなく確認日で書く）
+          {chk:表記, src:出典} なら確定値として、時点と出典を表示する
    adopt：院内採用。'yes'＝採用／'no'＝未採用／''＝要確認
    price：[規格, 薬価（円）]（改定を併記する剤は [規格, 現行薬価, 新薬価]）。month：3割負担の月額概算（正本に用法がある薬だけ。主表示の薬価で計算）。
           {i:正本の行の適応症見出し（省略時は用法のある最初の行）, k:その行の何番目の用法か（省略時0）, p:price の添字}。
@@ -7621,12 +7621,15 @@ var AGE = (function(){
           投与間隔はこの正本の文章から読み取って表示する（interval()。ここには書かない。読み取れなければ「未登録（添付文書で確認）」）
    ============================================== */
 var BIOJAK = (function(){
+  /* 2026-12-23 に院長が確定した薬価の出典と告示日 */
+  var KOKUJI = {chk:'2026年12月15日 告示', src:'厚生労働省 薬価基準収載品目リスト'};
   var PRICE_AS_OF = {
-    '':'薬価の確認待ち',   // price には参照資料の値が残っているが、確定するまで画面に出さず、計算にも使わない（fixed()）
-    dupixent:{src:'サノフィ株式会社・リジェネロン・ジャパン株式会社「デュピクセント皮下注 薬価改定のご案内」2026年10月',
-              from:'2026-11-01', oldL:'現行薬価（2026年10月31日まで）', newL:'新薬価（2026年11月1日から）'},
-    ebglyss:{chk:'2026年11月11日 確認'},
-    icotide:'薬価 未登録（資料に記載なし）'
+    '':'薬価の確認待ち',
+    skyrizi:KOKUJI, ilumya:KOKUJI, tremfya:KOKUJI, cosentyx:KOKUJI, bimzelx:KOKUJI, dupixent:KOKUJI,
+    adtralza:KOKUJI, ebglyss:KOKUJI, mitchga:KOKUJI, xolair:KOKUJI, stelara:KOKUJI, taltz:KOKUJI,
+    lumicef:KOKUJI, sotyktu:KOKUJI, otezla:KOKUJI, rinvoq:KOKUJI, olumiant:KOKUJI, cibinqo:KOKUJI,
+    litfulo:KOKUJI, icotide:KOKUJI, tigason:KOKUJI, neoral:KOKUJI
+    /* predonine（プレドニン）は採用品の名称を院長が確認するまで未確定。price も空にしてある */
   };
   var CATS = [
     {k:'atopy', l:'アトピー（注射）',     c:'var(--g)'},
@@ -7643,27 +7646,32 @@ var BIOJAK = (function(){
      onset:[{i:'アトピー性皮膚炎', t:'2〜4週'},{i:'結節性痒疹', t:'4〜8週'}],
      ae:[{i:'アトピー性皮膚炎', r:[['結膜炎・眼瞼炎','約10%','中'],['注射部位反応','約10%','軽'],['好酸球増多','約3%','軽'],['蠕虫感染の増悪','稀','要注意']]},
          {i:'結節性痒疹', r:[['結膜炎','約8%','中'],['注射部位反応','約5%','軽']]}],
-     price:[['200mgシリンジ（200mg 1.14mL 1筒）',39549,38087],['200mgペン（200mg 1.14mL 1キット）',39706,38238],
-            ['300mgシリンジ（300mg 2mL 1筒）',53493,51515],['300mgペン（300mg 2mL 1キット）',53659,51675]],
+     price:[['200mgシリンジ（1.14mL 1筒）',38087],
+            ['200mgペン（1.14mL 1キット）',38238],
+            ['300mgシリンジ（2mL 1筒）',51515],
+            ['300mgペン（2mL 1キット）',51675]],
      month:[{i:'アトピー性皮膚炎｜成人', p:2},{i:'アトピー性皮膚炎｜成人', p:3}]},
     {id:'adtralza', n:'アドトラーザ', gen:'トラロキヌマブ', en:'tralokinumab', cat:'atopy', rt:'皮下注', adopt:'no',
      target:'IL-13', mech:'IL-13の直接中和（IL-4は阻害しない）',
      onset:'2〜4週',
      ae:[['上気道感染','約26%','軽'],['結膜炎','約7%','軽'],['注射部位反応','約7%','軽']],
-     price:[['150mg 1本',21786]]},
+     price:[['150mgシリンジ（1mL 1筒）',24182],
+            ['300mgペン（2mL 1キット）',41859]]},
     {id:'ebglyss', n:'イブグリース', gen:'レブリキズマブ', en:'lebrikizumab', cat:'atopy', rt:'皮下注', adopt:'yes', age:'ebglyss', staff:'ebglyss',
      target:'IL-13', mech:'IL-13の直接中和（IL-4/IL-13シグナルを遮断）',
      onset:'2〜4週',
      ae:[['結膜炎','約8%','軽'],['注射部位反応','約7%','軽'],['頭痛','約4%','軽']],
-     price:[['250mg 1本',50782]],
+     price:[['250mgシリンジ（2mL 1筒）',50782],
+            ['250mgオートインジェクター（2mL 1キット）',50782]],
      month:[{k:0, p:0},{k:1, p:0}]},
     {id:'mitchga', n:'ミチーガ', gen:'ネモリズマブ', en:'nemolizumab', cat:'atopy', rt:'皮下注', adopt:'yes', age:'mitchga', staff:'mitchga',
      target:'IL-31RA', mech:'IL-31受容体A（IL-31RA）拮抗。かゆみのシグナルを直接遮断する',
      onset:'1〜2週（かゆみ）',
      ae:[['上気道感染','約10%','軽'],['注射部位反応','約6%','軽'],['アトピーの増悪','約5%','中'],['頭痛','約5%','軽']],
-     price:[['60mg 1本',117181]],
+     price:[['60mgシリンジ（1筒）',116009],
+            ['30mgバイアル（1瓶）',67112]],
      month:[{i:'60mgシリンジ｜アトピー性皮膚炎に伴うそう痒', p:0}],
-     note:'30mgシリンジ（結節性痒疹の維持・小児）の薬価は参照資料になく、未登録です。'},
+     note:'月額は60mg（アトピー性皮膚炎に伴うそう痒）だけを計算しています。'},
 
     /* ===== JAK阻害薬（内服） ===== */
     {id:'olumiant', n:'オルミエント', gen:'バリシチニブ', en:'baricitinib', cat:'jak', rt:'内服', adopt:'yes', age:'olumiant',
@@ -7671,26 +7679,33 @@ var BIOJAK = (function(){
      onset:[{i:'アトピー性皮膚炎', t:'1〜2週'},{i:'円形脱毛症', t:'12〜24週'}],
      ae:[{i:'アトピー性皮膚炎', r:[['上気道感染','約15%','軽'],['LDL上昇','約10%','要管理'],['帯状疱疹','約4〜7%','重要'],['血球減少','稀','重要'],['静脈血栓塞栓症（VTE）','1%未満','重篤'],['悪性腫瘍','長期のリスク','重篤']]},
          {i:'円形脱毛症', r:[['上気道感染','約10%','軽'],['LDL上昇','約8%','要管理'],['帯状疱疹','約4%','重要']]}],
-     price:[['4mg 1錠',4920],['2mg 1錠',2484]],
+     price:[['4mg 1錠',4820],
+            ['2mg 1錠',2472.5],
+            ['1mg 1錠',1356.8]],
      month:[{i:'関節リウマチ、アトピー性皮膚炎（成人）｜成人', k:0, p:0},{i:'関節リウマチ、アトピー性皮膚炎（成人）｜成人', k:1, p:1}],
-     note:'1mg錠（当院未採用）の薬価は参照資料になく、未登録です。'},
+     note:'1mg錠は当院未採用です。'},
     {id:'rinvoq', n:'リンヴォック', gen:'ウパダシチニブ', en:'upadacitinib', cat:'jak', rt:'内服', adopt:'yes', age:'rinvoq',
      target:'JAK1', mech:'JAK1の高選択的阻害',
      onset:[{i:'アトピー性皮膚炎', t:'1〜2週'},{i:'円形脱毛症', t:'未登録'}],
      ae:[['上気道感染','約20%','軽'],['CPK上昇','約10%','要確認'],['痤瘡','約8%','軽'],['帯状疱疹','約5〜10%','重要'],['静脈血栓塞栓症（VTE）','1%未満','重篤']],
-     price:[['15mg 1錠',4707]],
+     price:[['15mg 1錠',4325.8],
+            ['7.5mg 1錠',2205.4],
+            ['30mg 1錠',6628],
+            ['45mg 1錠',8226]],
      month:[{i:'アトピー性皮膚炎', p:0},{i:'円形脱毛症｜成人及び12歳以上かつ体重30kg以上の小児', k:0, p:0}],
-     note:'7.5mg・30mg錠の薬価は参照資料になく、未登録です（30mgの月額は計算していません）。円形脱毛症は2026年11月の適応追加（添付文書 2026年11月改訂 第18版）。円形脱毛症での効果発現と副作用の頻度は未登録で、上の副作用の表は円形脱毛症の追加前からの参照値です。'},
+     note:'月額は15mgだけを計算しています。円形脱毛症は2026年11月の適応追加（添付文書 2026年11月改訂 第18版）。円形脱毛症での効果発現と副作用の頻度は未登録で、上の副作用の表は円形脱毛症の追加前からの参照値です。'},
     {id:'cibinqo', n:'サイバインコ', gen:'アブロシチニブ', en:'abrocitinib', cat:'jak', rt:'内服', adopt:'yes',
      target:'JAK1', mech:'JAK1の高選択的阻害',
      onset:'1〜2週',
      ae:[['悪心','約10〜15%','中（開始時）'],['頭痛','約6%','軽'],['帯状疱疹','約4〜5%','重要'],['血小板減少','約3%','要モニター']],
-     price:[['100mg 1錠',5221]]},
+     price:[['50mg 1錠',2180.6],
+            ['100mg 1錠',4245.6],
+            ['200mg 1錠',6384.5]]},
     {id:'litfulo', n:'リットフーロ', gen:'リトレシチニブ', en:'ritlecitinib', cat:'jak', rt:'内服', adopt:'yes', age:'litfulo',
      target:'JAK3/TEC', mech:'JAK3とTECファミリーキナーゼの共阻害。T細胞・NK細胞の活性化を遮断する',
      onset:'12〜24週',
      ae:[['上気道感染','約15%','軽'],['ざ瘡','約7%','軽'],['頭痛','約6%','軽'],['下痢','約5%','軽'],['帯状疱疹','約2〜3%','重要']],
-     price:[['50mg 1カプセル',5584]],
+     price:[['50mg 1カプセル',5584.3]],
      month:[{p:0}]},
 
     /* ===== 乾癬（注射） ===== */
@@ -7698,51 +7713,66 @@ var BIOJAK = (function(){
      target:'IL-17A', mech:'IL-17Aの直接中和',
      onset:'2〜4週',
      ae:[['鼻咽頭炎','約12%','軽'],['口腔内カンジダ','約3%','軽'],['炎症性腸疾患の悪化','稀','重要'],['好中球減少','稀','要確認']],
-     price:[['300mg 1本',95261]]},
+     price:[['300mgペン（2mL 1キット）',138249],
+            ['150mgペン（1mL 1キット）',71469],
+            ['75mgシリンジ（0.5mL 1筒）',40144]]},
     {id:'taltz', n:'トルツ', gen:'イキセキズマブ', en:'ixekizumab', cat:'pso', rt:'皮下注', adopt:'no',
      target:'IL-17A', mech:'IL-17Aの直接中和（セクキヌマブより高親和性）',
      onset:'2〜4週',
      ae:[['注射部位反応','約17%','軽'],['鼻咽頭炎','約14%','軽'],['口腔内カンジダ','約3%','軽']],
-     price:[['80mg 1本',96889]]},
+     price:[['80mgオートインジェクター（1mL 1キット）',148952]]},
     {id:'bimzelx', n:'ビンゼレックス', gen:'ビメキズマブ', en:'bimekizumab', cat:'pso', rt:'皮下注', adopt:'no',
      target:'IL-17A/F', mech:'IL-17AとIL-17Fの両方を中和',
      onset:'1〜2週',
      ae:[['口腔・外陰カンジダ','約18%','中（IL-17A/F両阻害）'],['鼻咽頭炎','約12%','軽'],['炎症性腸疾患','稀','要注意']],
-     price:[['1回分（320mg＝160mg×2本）',313756]]},
+     price:[['320mgオートインジェクター（2mL 1キット）',303466],
+            ['160mgシリンジ（1mL 1筒）',156587],
+            ['160mgオートインジェクター（1mL 1キット）',156820]]},
     {id:'skyrizi', n:'スキリージ', gen:'リサンキズマブ', en:'risankizumab', cat:'pso', rt:'皮下注', adopt:'no', age:'skyrizi',
      target:'IL-23p19', mech:'IL-23p19の選択的阻害',
      onset:'4〜8週',
      ae:[['上気道感染','約12%','軽'],['頭痛','約5%','軽'],['疲労感','約3%','軽']],
-     price:[['150mg 1本',217889]],
+     price:[['150mgシリンジ（1mL 1筒）',474616],
+            ['150mgペン（1mL 1キット）',474761],
+            ['75mgシリンジ（0.83mL 1筒）',233885],
+            ['600mg 点滴静注（10mL 1瓶）',190369]],
      monthNote:'12週間隔の投与のため、月額は計算していません。',
      note:'皮下注55mgシリンジ（体重40kg未満の小児用）は薬価基準未収載のため、保険で投与できません。'},
     {id:'tremfya', n:'トレムフィア', gen:'グセルクマブ', en:'guselkumab', cat:'pso', rt:'皮下注', adopt:'no',
      target:'IL-23p19', mech:'IL-23p19の選択的阻害',
      onset:'4〜8週',
      ae:[['上気道感染','約14%','軽'],['頭痛','約5%','軽'],['注射部位反応','約3%','軽']],
-     price:[['100mg 1本',182629]]},
+     price:[['100mgシリンジ（1mL 1筒）',325040],
+            ['200mgシリンジ（2mL 1筒）',339701],
+            ['200mgペン（2mL 1キット）',339253]]},
     {id:'ilumya', n:'イルミア', gen:'チルドラキズマブ', en:'tildrakizumab', cat:'pso', rt:'皮下注', adopt:'no',
      target:'IL-23p19', mech:'IL-23p19の選択的阻害',
      onset:'4〜8週',
      ae:[['上気道感染','約15%','軽'],['注射部位反応','約3%','軽']],
-     price:[['100mg 1本',200598]]},
+     price:[['100mgシリンジ（1mL 1筒）',486197]]},
     {id:'stelara', n:'ステラーラ', gen:'ウステキヌマブ', en:'ustekinumab', cat:'pso', rt:'皮下注／点滴', adopt:'no',
      target:'IL-12/23p40', mech:'IL-12とIL-23に共通のp40サブユニットを阻害',
      onset:'4〜8週',
      ae:[['鼻咽頭炎','約17%','軽'],['頭痛','約8%','軽'],['上気道感染','約6%','軽']],
-     price:[['45mg 1本',223441]]},
+     price:[['45mgシリンジ（0.5mL 1筒）',192647]]},
     {id:'lumicef', n:'ルミセフ', gen:'ブロダルマブ', en:'brodalumab', cat:'pso', rt:'皮下注', adopt:'no',
      target:'IL-17RA', mech:'IL-17受容体A（IL-17RA）阻害。IL-17A/F/Eをすべて遮断する',
      onset:'2〜4週',
      ae:[['関節痛','約9%','軽'],['頭痛','約8%','軽'],['疲労感','約4%','軽'],['炎症性腸疾患の悪化','稀','重要'],['自殺念慮','稀（要注意）','重篤']],
-     price:[['210mg 1本',89082]]},
+     price:[['210mgシリンジ（1.5mL 1筒）',74513],
+            ['210mgペン（1.5mL 1キット）',73508]]},
 
     /* ===== 蕁麻疹（注射） ===== */
     {id:'xolair', n:'ゾレア', gen:'オマリズマブ', en:'omalizumab', cat:'other', rt:'皮下注', adopt:'yes',
      target:'IgE', mech:'IgEの中和（マスト細胞などのFcεRI発現を低下させる）',
      onset:'2〜4週',
      ae:[['注射部位反応','約15%','軽'],['頭痛','約7%','軽'],['アナフィラキシー','約0.1%','重篤（投与後30分の観察が必要）']],
-     price:[['300mg 1本',60199]],
+     price:[['300mgペン（2mL 1キット）',39329],
+            ['150mgシリンジ（1mL 1筒）',20822],
+            ['150mgペン（1mL 1キット）',21260],
+            ['75mgシリンジ（0.5mL 1筒）',11476],
+            ['75mgペン（0.5mL 1キット）',11700],
+            ['150mg 皮下注用（1瓶）',21819]],
      rel:[{staff:'rapsido', t:'同じ特発性の慢性蕁麻疹の治療薬（経口BTK阻害薬）。ラプシドの添付文書で、ゾレア等の生物製剤との併用は避けることとされている'}]},
 
     /* ===== その他の内服 ===== */
@@ -7750,26 +7780,30 @@ var BIOJAK = (function(){
      target:'TYK2', mech:'TYK2（チロシンキナーゼ2）のアロステリック阻害。IL-23・IL-12・I型IFNの経路を選択的に遮断する',
      onset:'2〜4週',
      ae:[['上気道感染','約17%','軽'],['頭痛','約5%','軽'],['口腔ヘルペス','約4%','軽〜中'],['毛包炎','約4%','軽']],
-     price:[['6mg 1錠',2533]],
+     price:[['6mg 1錠',2533.4]],
      month:[{p:0}]},
     {id:'icotide', n:'イコタイド', gen:'イコトロキンラ塩酸塩', en:'icotrokinra', cat:'oral', rt:'内服', adopt:'yes', age:'icotide', staff:'icotide',
      target:'IL-23受容体', mech:'IL-23受容体を遮断し、IL-17A/F・IL-22の産生を抑制する（経口IL-23受容体拮抗薬）',
      onset:[{i:'かゆみ', t:'4週'},{i:'皮疹', t:'16週で判定'}],
      ae:[['上気道感染','3%未満','―'],['上咽頭炎','3%未満','―'],['重篤な感染症','頻度不明','重大な副作用']],
-     price:[],
-     monthNote:'薬価が未登録のため、月額は計算していません。',
+     price:[['200mg 1錠',5930.4]],
+     month:[{p:0}],
      note:'出典：添付文書 2026年11月作成・第1版／ヤンセンファーマ製品資料 2026年11月作成。副作用の重篤度欄は資料に区分がないため「―」（重篤な感染症は添付文書の重大な副作用）。'},
     {id:'otezla', n:'オテズラ', gen:'アプレミラスト', en:'apremilast', cat:'oral', rt:'内服', adopt:'yes', staff:'otezla',
      target:'PDE4', mech:'PDE4（ホスホジエステラーゼ4）阻害でcAMPを増やし、TNF-α・IL-17・IL-23の産生を抑える',
      onset:'4〜8週',
      ae:[['悪心','約17%','中（開始時）'],['下痢','約16%','中（開始時）'],['体重減少','約10%','要確認'],['頭痛','約6%','軽'],['うつ・自殺念慮','稀','要注意']],
-     price:[['30mg 1錠',853]],
+     price:[['30mg 1錠',853.1],
+            ['20mg 1錠',568.7],
+            ['10mg 1錠',284.4]],
      month:[{p:0}]},
     {id:'neoral', n:'ネオーラル', gen:'シクロスポリン', en:'cyclosporine', cat:'oral', rt:'内服', adopt:'yes', staff:'neoral',
      target:'カルシニューリン', mech:'カルシニューリン阻害でIL-2の産生を抑え、T細胞の活性化を遮断する',
      onset:'2〜4週',
      ae:[['高血圧','約25%','要管理'],['多毛','約20%','軽'],['歯肉増殖','約10%','軽'],['腎機能障害（Cr上昇）','用量依存','重要'],['感染症の増加','用量依存','重要']],
-     price:[['25mg 1カプセル',104]],
+     price:[['10mg 1カプセル',36.6],
+            ['25mg 1カプセル',77.2],
+            ['50mg 1カプセル',122.6]],
      monthNote:'用量が体重で変わるため、月額は計算していません。'},
     {id:'tigason', n:'チガソン', gen:'エトレチナート', en:'etretinate', cat:'oral', rt:'内服', adopt:'yes',
      target:'レチノイド', mech:'ビタミンA誘導体（レチノイド）。核内受容体（RAR）を介して角化・増殖を正常化する',
@@ -7783,13 +7817,14 @@ var BIOJAK = (function(){
                     '投与開始前2週間以内に妊娠検査を行い、妊娠していないことを確認する',
                     '投与中および投与中止後少なくとも2年間は避妊させる']},
        {b:'男性', t:['動物実験で精子形成能の異常が報告されているため、投与中および投与中止後少なくとも6ヶ月間は避妊させる']}]},
-     price:[['10mg 1カプセル',95]],
+     price:[['10mg 1カプセル',502.2],
+            ['25mg 1カプセル',1113.2]],
      note:'参照資料は一般名を acitretin（アシトレチン）としていましたが、国内のチガソンはエトレチナートです。副作用の頻度は確認が必要です。'},
     {id:'predonine', n:'プレドニン', gen:'プレドニゾロン', en:'prednisolone', cat:'oral', rt:'内服', adopt:'yes',
      target:'糖質コルチコイド受容体', mech:'糖質コルチコイド受容体に結合し、NF-κB抑制などで広く抗炎症・免疫抑制に働く',
      onset:'数日（急性期）',
      ae:[['消化性潰瘍','約5〜10%','要予防'],['血糖上昇','用量依存','要管理'],['感染症の増悪','用量依存','重要'],['骨粗鬆症','長期で高頻度','重要'],['リバウンド（乾癬）','中止時','重篤（膿疱化）'],['副腎不全（離脱）','急な中止で','重篤']],
-     price:[['5mg 1錠',9]]}
+     price:[]}
   ];
   /* その剤の薬価の時点（剤ごとの登録がなければ既定） */
   function asOf(d){ return PRICE_AS_OF.hasOwnProperty(d.id) ? PRICE_AS_OF[d.id] : PRICE_AS_OF['']; }
@@ -7841,6 +7876,7 @@ var KOGAKU = (function(){
   function byId(id){ for(var i=0;i<BIOJAK.DRUGS.length;i++){ if(BIOJAK.DRUGS[i].id===id) return BIOJAK.DRUGS[i]; } return null; }
   function catOf(k){ for(var i=0;i<BIOJAK.CATS.length;i++){ if(BIOJAK.CATS[i].k===k) return BIOJAK.CATS[i]; } return BIOJAK.CATS[0]; }
   function yen(n){ return Math.round(n).toLocaleString('ja-JP')+'円'; }
+  function yenU(n){ return n.toLocaleString('ja-JP',{maximumFractionDigits:1})+'円'; }   // 薬価（内用薬は小数第1位まである）
   function onsetText(d){ return typeof d.onset==='string' ? d.onset : d.onset.map(function(x){ return x.i+' '+x.t; }).join('／'); }
 
   /* 投与間隔：正本の文章から読み取る（バイオ・JAKには間隔を書かない）。
@@ -7899,12 +7935,13 @@ var KOGAKU = (function(){
     return {s:ivJoin(all)+(unk?'（一部は未登録・下の表）':'（適応症などで異なる・下の表）'), src:S.src,
             rows:rows.map(function(r){ return {i:r.i, t:r.t.length?ivJoin(r.t):IV_UNK}; })};
   }
-  /* 月額概算の用法：正本の1行から「（○日目以降）○mgを○週間隔／1日○回」と、それに続く「○週間隔も可」「○mgに減量」を順に拾う */
+  /* 月額概算の用法：正本の1行から「（○日目以降）○mgを○週間隔／1日○回」「1日○回○mg」と、それに続く「○週間隔も可」「○mgに減量」を順に拾う */
   function regimens(s){
     var out=[], last=null, m,
-        re=/(\d+日目以降)?(\d+(?:\.\d+)?)mgを(?:(\d+)週間隔|1日(\d+)回)|(\d+)週間隔も可|(\d+(?:\.\d+)?)mgに減量/g;
+        re=/(\d+日目以降)?(\d+(?:\.\d+)?)mgを(?:(\d+)週間隔|1日(\d+)回)|(\d+)週間隔も可|(\d+(?:\.\d+)?)mgに減量|1日(\d+)回(\d+(?:\.\d+)?)mg/g;
     while((m=re.exec(s))){
       if(m[2]) last={mg:+m[2], w:m[3]?+m[3]:0, t:m[4]?+m[4]:0, l:m[0]};
+      else if(m[8]) last={mg:+m[8], w:0, t:+m[7], l:m[0]};   // 「1日1回200mg」の語順（イコタイド）
       else if(!last) continue;
       else if(m[5]) last={mg:last.mg, w:+m[5], t:0, l:last.mg+'mgを'+m[5]+'週間隔（状態により）'};
       else last={mg:+m[6], w:last.w, t:last.t, l:m[6]+'mgに減量したとき（'+(last.w?last.w+'週間隔':'1日'+last.t+'回')+'）'};
@@ -7960,11 +7997,11 @@ var KOGAKU = (function(){
     var pa=BIOJAK.asOf(d), rev=typeof pa==='object' && !!pa.from, chk=typeof pa==='object' && pa.chk, nw=BIOJAK.useNew(d);
     h+='<div class="bj-lbl">薬価</div><div class="bj-price">'
       + (rev ? '<span class="asof fix">'+e(nw?pa.newL:pa.oldL)+'を表示中</span><div class="f">出典：'+e(pa.src)+'</div>'
-             : chk ? '<span class="asof fix">'+e(pa.chk)+'</span>'
+             : chk ? '<span class="asof fix">'+e(pa.chk)+'</span>'+(pa.src?'<div class="f">出典：'+e(pa.src)+'</div>':'')
              : '<span class="asof">'+e(pa)+'</span>')
       + (BIOJAK.fixed(d) ? d.price : []).map(function(p){
-          var r='<div class="row"><span>'+e(p[0])+'</span><b>'+yen(BIOJAK.mainPrice(d, p))+'</b></div>';
-          if(rev && p.length>2) r+='<div class="sub">'+e(nw?pa.oldL:pa.newL)+' '+yen(nw?p[1]:p[2])+'</div>';
+          var r='<div class="row"><span>'+e(p[0])+'</span><b>'+yenU(BIOJAK.mainPrice(d, p))+'</b></div>';
+          if(rev && p.length>2) r+='<div class="sub">'+e(nw?pa.oldL:pa.newL)+' '+yenU(nw?p[1]:p[2])+'</div>';
           return r;
         }).join('');
     var mon=monthRows(d), ok=mon.filter(function(r){ return r; });
@@ -8073,9 +8110,10 @@ var KOGAKU = (function(){
     seg.innerHTML='<button type="button" data-cat="">すべて</button>'+BIOJAK.CATS.map(function(c){ return '<button type="button" data-cat="'+c.k+'">'+e(c.l)+'</button>'; }).join('');
     seg.onclick=function(ev){ var b=ev.target.closest('button'); if(!b) return; st.cat=b.dataset.cat; paintSeg(); render(); };
     paintSeg();
-    var fixed=BIOJAK.DRUGS.filter(function(d){ var a=BIOJAK.asOf(d); return typeof a==='object' && a.from; }).map(function(d){ return d.n; });
-    var chked=BIOJAK.DRUGS.filter(function(d){ var a=BIOJAK.asOf(d); return typeof a==='object' && a.chk; }).map(function(d){ return d.n; });
-    document.getElementById('bj-asof').textContent=[fixed.length?fixed.join('・')+'は改定案内の値':'', chked.length?chked.join('・')+'は確認済みの値':'', 'ほかの薬は確認待ち'].filter(Boolean).join('。');
+    /* 時点の表記ごとにまとめ、未確定の薬は名前を出す */
+    var asG={}, wait=[];
+    BIOJAK.DRUGS.forEach(function(d){ var a=BIOJAK.asOf(d); if(!BIOJAK.fixed(d)){ wait.push(d.n); return; } var k=(a.src||'')+'・'+(a.chk||a.newL); asG[k]=1; });
+    document.getElementById('bj-asof').textContent=Object.keys(asG).join('／')+(wait.length?'。'+wait.join('・')+'は確認待ち':'');
     document.getElementById('bj-q').oninput=function(){ st.q=this.value; render(); };
     document.getElementById('bj-list').onclick=function(ev){
       var a=ev.target.closest('[data-go-age]');   if(a){ switchTab('age'); ageGo(a.dataset.goAge); return; }
@@ -8191,7 +8229,7 @@ function kensaGo(id, sec){
 //   ★ 各タブのデータ（薬剤・用量・製品・説明文）を直したら、そのタブの updated を必ず今日の日付にする。
 //   updated から STALE_MONTHS か月を超えたタブには「更新なし」の注意が自動で出る。
 // ==============================================
-var APP_VERSION = '3.20';
+var APP_VERSION = '3.21';
 var STALE_MONTHS = 12;
 var DATA_META = {
   meeting:  {updated:'2026-12-23', check:'院内ミーティングの決定事項（院長の原稿）'},
