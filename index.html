@@ -7582,7 +7582,7 @@ var AGE = (function(){
 <!-- バイオ・JAK（薬価・副作用・作用機序・効果発現・使い分け比較。用法・用量・対象年齢は持たない） -->
 <div class="page" id="pg-biojak">
   <div class="bj-alert"><b>患者さんに金額を伝える前に、必ず医事で確認してください。</b>
-    <p>薬価は参考値です（<span id="bj-asof"></span>）。3割負担の月額は薬価だけからの単純計算で、診察料・検査料・調剤料などは含みません。</p>
+    <p>薬価は、確定した薬だけに表示しています（<span id="bj-asof"></span>）。3割負担の月額は薬価だけからの単純計算で、診察料・検査料・調剤料などは含みません。</p>
     <p>1か月の自己負担が上限額を超えた分は、高額療養費制度の対象になります（上限額は年齢・所得で異なります）。</p></div>
   <div class="bj-intro">生物学的製剤・JAK阻害薬など全身療法の<b>薬価・副作用・作用機序・効果発現</b>と<b>使い分け比較表</b>です。<b>閲覧専用</b>です。
     このタブには<b>用法・用量・対象年齢を載せていません</b>。用量と年齢は「くすり › 年齢・用量」（添付文書準拠）か添付文書で確認してください。最終判断は医師が行います。</div>
@@ -7605,7 +7605,8 @@ var AGE = (function(){
      用量と年齢の正本は「年齢・用量」タブ（age）と「医師」タブ（staff）。ここに用量・年齢を書かない。
      記載を直したら DATA_META.biojak.updated を今日の日付にする。閲覧専用（localStorage に保存しない）
    PRICE_AS_OF：薬価の時点の表記を剤ごとに持つ。'' は既定（登録のない剤すべて）の文字列。
-          剤の id をキーにすると、その剤だけ別の時点にできる。文字列ならそのまま表示、
+          ★ 文字列の剤は「未確定」。fixed() が false になり、薬価と月額概算を画面に出さない。確定したら剤の id をキーにして下のどちらかの形で書く。
+          剤の id をキーにすると、その剤だけ別の時点にできる。文字列なら時点の欄にそのまま表示、
           {src:出典, from:'YYYY-MM-DD', oldL:現行薬価の表記, newL:新薬価の表記} なら改定前後を併記し、
           端末の日付が from 以降なら新薬価を主表示にする（price の3つ目に新薬価を書く）。
           {chk:表記} なら確認済みの確定値として表示する（どの改定の値か確認していないときは、改定年度ではなく確認日で書く）
@@ -7621,7 +7622,7 @@ var AGE = (function(){
    ============================================== */
 var BIOJAK = (function(){
   var PRICE_AS_OF = {
-    '':'参照資料の値・2026年4月薬価改定での確認待ち',
+    '':'薬価の確認待ち',   // price には参照資料の値が残っているが、確定するまで画面に出さず、計算にも使わない（fixed()）
     dupixent:{src:'サノフィ株式会社・リジェネロン・ジャパン株式会社「デュピクセント皮下注 薬価改定のご案内」2026年10月',
               from:'2026-11-01', oldL:'現行薬価（2026年10月31日まで）', newL:'新薬価（2026年11月1日から）'},
     ebglyss:{chk:'2026年11月11日 確認'},
@@ -7792,6 +7793,8 @@ var BIOJAK = (function(){
   ];
   /* その剤の薬価の時点（剤ごとの登録がなければ既定） */
   function asOf(d){ return PRICE_AS_OF.hasOwnProperty(d.id) ? PRICE_AS_OF[d.id] : PRICE_AS_OF['']; }
+  /* 薬価が確定しているか（改定案内の from か、確認日の chk がある）。false の剤は薬価を画面に出さず、患者負担の計算にも使わない */
+  function fixed(d){ var a=asOf(d); return !!a && typeof a==='object' && !!(a.from || a.chk); }
   /* 端末の日付が改定日以降なら true（新薬価を主表示） */
   function useNew(d){
     var a=asOf(d); if(typeof a!=='object' || !a.from) return false;
@@ -7800,7 +7803,36 @@ var BIOJAK = (function(){
   }
   /* 主表示にする薬価（円） */
   function mainPrice(d, p){ return p.length>2 && useNew(d) ? p[2] : p[1]; }
-  return {PRICE_AS_OF:PRICE_AS_OF, CATS:CATS, ADOPT:ADOPT, DRUGS:DRUGS, asOf:asOf, useNew:useNew, mainPrice:mainPrice};
+  return {PRICE_AS_OF:PRICE_AS_OF, CATS:CATS, ADOPT:ADOPT, DRUGS:DRUGS, asOf:asOf, fixed:fixed, useNew:useNew, mainPrice:mainPrice};
+})();
+
+/* ==============================================
+   高額療養費の自己負担限度額（70歳未満・ア〜オの5区分）
+   ★ 上限額はここだけに書く。値は院長の確定値を入れる（2026-12-23 時点では空。まだどの画面にも出していない）。
+   who：区分の説明（年収の目安など）
+   month：1か月の上限。{base:定額（円）, over:医療費がこの額を超えた分に, rate:掛ける率（1%なら 0.01）, asOf:時点}
+          上限 ＝ base ＋（医療費 − over）× rate。定額だけの区分は over と rate を null のままにする
+   multi：多数回該当の上限。{yen:円, asOf:時点}
+   year：年間上限。{yen:円, asOf:時点}
+   asOf：{from:'YYYY-MM-DD', to:'YYYY-MM-DD'（決まっていなければ ''）, src:出典}。未登録は null。month・multi・year で別々に持つ
+   値か時点が欠けているものは ready() が false を返す。false のものは患者負担の計算に使わない
+   ============================================== */
+var KOGAKU = (function(){
+  var KUBUN = [
+    {id:'a', n:'ア', who:'', month:{base:null, over:null, rate:null, asOf:null}, multi:{yen:null, asOf:null}, year:{yen:null, asOf:null}},
+    {id:'i', n:'イ', who:'', month:{base:null, over:null, rate:null, asOf:null}, multi:{yen:null, asOf:null}, year:{yen:null, asOf:null}},
+    {id:'u', n:'ウ', who:'', month:{base:null, over:null, rate:null, asOf:null}, multi:{yen:null, asOf:null}, year:{yen:null, asOf:null}},
+    {id:'e', n:'エ', who:'', month:{base:null, over:null, rate:null, asOf:null}, multi:{yen:null, asOf:null}, year:{yen:null, asOf:null}},
+    {id:'o', n:'オ', who:'', month:{base:null, over:null, rate:null, asOf:null}, multi:{yen:null, asOf:null}, year:{yen:null, asOf:null}}
+  ];
+  function byId(id){ for(var i=0;i<KUBUN.length;i++) if(KUBUN[i].id===id) return KUBUN[i]; return null; }
+  /* part は 'month'・'multi'・'year' のどれか。金額と時点（from）がそろっていれば true。over と rate は片方だけなら未完成とみなす */
+  function ready(id, part){
+    var k=byId(id), v=k && k[part]; if(!v || !v.asOf || !v.asOf.from) return false;
+    if(part!=='month') return v.yen!=null;
+    return v.base!=null && (v.over==null)===(v.rate==null);
+  }
+  return {KUBUN:KUBUN, byId:byId, ready:ready};
 })();
 
 (function(){
@@ -7930,13 +7962,15 @@ var BIOJAK = (function(){
       + (rev ? '<span class="asof fix">'+e(nw?pa.newL:pa.oldL)+'を表示中</span><div class="f">出典：'+e(pa.src)+'</div>'
              : chk ? '<span class="asof fix">'+e(pa.chk)+'</span>'
              : '<span class="asof">'+e(pa)+'</span>')
-      + d.price.map(function(p){
+      + (BIOJAK.fixed(d) ? d.price : []).map(function(p){
           var r='<div class="row"><span>'+e(p[0])+'</span><b>'+yen(BIOJAK.mainPrice(d, p))+'</b></div>';
           if(rev && p.length>2) r+='<div class="sub">'+e(nw?pa.oldL:pa.newL)+' '+yen(nw?p[1]:p[2])+'</div>';
           return r;
         }).join('');
     var mon=monthRows(d), ok=mon.filter(function(r){ return r; });
-    if(ok.length){
+    if(!BIOJAK.fixed(d)){
+      h+='<div class="mon f">薬価が未確定のため、金額は出していません</div>';
+    } else if(ok.length){
       h+='<div class="mon"><div class="f">3割負担の月額概算（30日分・薬価のみ'+(rev?'・'+e(nw?pa.newL:pa.oldL)+'で計算':'')+'）</div>'
         + ok.map(function(m){
             var p=d.price[m.p], all=BIOJAK.mainPrice(d, p)*m.n;
@@ -8041,8 +8075,7 @@ var BIOJAK = (function(){
     paintSeg();
     var fixed=BIOJAK.DRUGS.filter(function(d){ var a=BIOJAK.asOf(d); return typeof a==='object' && a.from; }).map(function(d){ return d.n; });
     var chked=BIOJAK.DRUGS.filter(function(d){ var a=BIOJAK.asOf(d); return typeof a==='object' && a.chk; }).map(function(d){ return d.n; });
-    document.getElementById('bj-asof').textContent=BIOJAK.PRICE_AS_OF['']+(fixed.length?'。'+fixed.join('・')+'は改定案内の確定値（各薬剤の薬価欄に出典を表示）':'')
-      +(chked.length?'。'+chked.join('・')+'は確認済みの確定値（各薬剤の薬価欄に確認日を表示）':'');
+    document.getElementById('bj-asof').textContent=[fixed.length?fixed.join('・')+'は改定案内の値':'', chked.length?chked.join('・')+'は確認済みの値':'', 'ほかの薬は確認待ち'].filter(Boolean).join('。');
     document.getElementById('bj-q').oninput=function(){ st.q=this.value; render(); };
     document.getElementById('bj-list').onclick=function(ev){
       var a=ev.target.closest('[data-go-age]');   if(a){ switchTab('age'); ageGo(a.dataset.goAge); return; }
@@ -8158,7 +8191,7 @@ function kensaGo(id, sec){
 //   ★ 各タブのデータ（薬剤・用量・製品・説明文）を直したら、そのタブの updated を必ず今日の日付にする。
 //   updated から STALE_MONTHS か月を超えたタブには「更新なし」の注意が自動で出る。
 // ==============================================
-var APP_VERSION = '3.19';
+var APP_VERSION = '3.20';
 var STALE_MONTHS = 12;
 var DATA_META = {
   meeting:  {updated:'2026-12-23', check:'院内ミーティングの決定事項（院長の原稿）'},
@@ -8175,7 +8208,7 @@ var DATA_META = {
   kensa:    {updated:'2026-12-07', check:'添付文書・各疾患の診療ガイドライン・算定要件'},
   joge:     {updated:'2026-11-21', check:'院内の外用薬 処方上限表・内服薬の処方日数ルール・査定事例（半年ごとに見直し）・新薬の投薬期間制限（薬価収載日）'},
   age:      {updated:'2026-11-21', check:'添付文書（使用可能年齢・小児用量・規格）'},
-  biojak:   {updated:'2026-11-21', check:'薬価基準（毎年4月改定）・添付文書・院内採用薬リスト'},
+  biojak:   {updated:'2026-12-23', check:'薬価（毎年4月改定）・添付文書・院内採用薬リスト'},
   reception:{updated:'2026-11-19', check:'PDCA帳（記録は各端末の localStorage：pdca-cho-v1。看護師 › PDCA帳と同じ台帳）'},
   kasan:    {updated:'2026-11-16', check:'令和8年度診療報酬点数表・院内の比較表（2026-11-16 作成）・医事／レセコンの扱い'},
   sentei:   {updated:'2026-11-25', check:'厚生労働省リーフレット「先発医薬品を希望した場合の自己負担の仕組み～長期収載品の選定療養について～」（令和8年6月から）'},
